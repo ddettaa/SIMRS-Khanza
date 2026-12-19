@@ -1140,6 +1140,7 @@ public final class DlgJnsPerawatanUTD extends javax.swing.JDialog {
 }//GEN-LAST:event_BtnAllKeyPressed
 
     private void tbJnsPerawatanMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tbJnsPerawatanMouseClicked
+        if (tbJnsPerawatan.getSelectedColumn() == 0) {return;}
         if(tabMode.getRowCount()!=0){
             try {
                 getData();

@@ -1036,6 +1036,8 @@ public final class DlgJnsPerawatanRalan extends javax.swing.JDialog {
             Valid.textKosong(KSO,"K.S.O.");
         }else if(Menejemen.getText().trim().equals("")){
             Valid.textKosong(Menejemen,"Menejemen");
+        }else if(kdpnj.getSelectedItem()==null||nmpnj.getText().trim().equals("")){
+            Valid.textKosong(kdpnj,"Jenis Bayar");
         }else{
             Sequel.mengedit("jns_perawatan","kd_jenis_prw=?","kd_jenis_prw=?,nm_perawatan=?,kd_kategori=?,material=?,"+
                     "tarif_tindakandr=?,tarif_tindakanpr=?,total_byrdr=?,total_byrpr=?,kd_pj=?,kd_poli=?,total_byrdrpr=?,bhp=?,kso=?,menejemen=?",15,new String[]{
@@ -1374,6 +1376,7 @@ public final class DlgJnsPerawatanRalan extends javax.swing.JDialog {
 }//GEN-LAST:event_BtnAllKeyPressed
 
     private void tbJnsPerawatanMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tbJnsPerawatanMouseClicked
+        if (tbJnsPerawatan.getSelectedColumn() == 0) {return;}
         if(tabMode.getRowCount()!=0){
             try {
                 getData();
