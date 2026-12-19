@@ -1214,7 +1214,9 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
         if (kdpnj.getSelectedItem() == null) {
             nmpnj.setText("");
         } else {
-            nmpnj.setText(kdpnj.getSelectedItem().toString());
+            String s = kdpnj.getSelectedItem().toString();
+            int i = s.indexOf(" - ");
+            nmpnj.setText(i < 0 ? s : s.substring(i + 3));
         }
     }//GEN-LAST:event_kdpnjActionPerformed
 
@@ -1226,8 +1228,9 @@ private void btnPjActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:e
                 @Override
                 public void windowClosed(WindowEvent e) {
                     if(penjab.getTable().getSelectedRow()!= -1){
-                        kdpnj.setSelectedItem(penjab.getTable().getValueAt(penjab.getTable().getSelectedRow(),2).toString());
-                        nmpnj.setText(penjab.getTable().getValueAt(penjab.getTable().getSelectedRow(),2).toString());
+                        String nm = penjab.getTable().getValueAt(penjab.getTable().getSelectedRow(),2).toString();
+                        kdpnj.setSelectedItem(penjab.getTable().getValueAt(penjab.getTable().getSelectedRow(),1).toString()+" - "+nm);
+                        nmpnj.setText(nm);
                     }    
                     kdpnj.requestFocus();
                     penjab=null;
