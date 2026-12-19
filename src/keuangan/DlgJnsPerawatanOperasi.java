@@ -78,7 +78,7 @@ public final class DlgJnsPerawatanOperasi extends javax.swing.JDialog {
     public DlgJnsPerawatanOperasi(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
-        Valid.loadCombo(kdpnj, "select png_jawab from penjab order by png_jawab");
+        Valid.loadCombo(kdpnj, "select concat(kd_pj,' - ',png_jawab) from penjab where kd_pj<>'-' order by kd_pj");
         kdpnj.setSelectedIndex(-1);
         HTMLEditorKit kit = new HTMLEditorKit();
         LoadHTML.setEditable(true);
@@ -1191,6 +1191,7 @@ public final class DlgJnsPerawatanOperasi extends javax.swing.JDialog {
 }//GEN-LAST:event_TAlatKeyPressed
 
     private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSimpanActionPerformed
+        if (bulkEdit(evt)) {return;}
         if(TKd.getText().trim().equals("")){
             Valid.textKosong(TKd,"Kode Jenis");
         }else if(TNm.getText().trim().equals("")){
@@ -1305,6 +1306,7 @@ public final class DlgJnsPerawatanOperasi extends javax.swing.JDialog {
 }//GEN-LAST:event_BtnHapusKeyPressed
 
     private void BtnEditActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnEditActionPerformed
+        if (bulkEdit(evt)) {return;}
         if(TKd.getText().trim().equals("")){
             Valid.textKosong(TKd,"Kode Jenis");
         }else if(TNm.getText().trim().equals("")){
@@ -1368,7 +1370,6 @@ public final class DlgJnsPerawatanOperasi extends javax.swing.JDialog {
         }else if(kdpnj.getSelectedItem()==null||nmpnj.getText().trim().equals("")){
             Valid.textKosong(kdpnj,"Jenis Bayar");
         }else{
-            if (bulkEdit(evt)) {return;}
             if(tbJnsPerawatan.getSelectedRow()!= -1){
                 Sequel.mengedit("paket_operasi","kode_paket='"+tbJnsPerawatan.getValueAt(tbJnsPerawatan.getSelectedRow(),1) +"'",
                         "kode_paket='"+TKd.getText()+"',nm_perawatan='"+TNm.getText()+"',operator1='"+TOperator1.getText()+"',operator2='"+TOperator2.getText()+"',operator3='"+TOperator3.getText()+
@@ -2396,7 +2397,6 @@ private void TOmloop1KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
     private widget.PopupMenu jPopupMenu1;
     private widget.ComboBox kdpnj;
     private widget.Button BtnPilih;
-    private String[] asli = null;
     private widget.TextBox nmpnj;
     private widget.panelisi panelGlass8;
     private widget.panelisi panelGlass9;
@@ -2526,7 +2526,6 @@ private void TOmloop1KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
         Valid.autoNomer3("select ifnull(MAX(CONVERT(RIGHT(kode_paket,5),signed)),0) from paket_operasi  ","PK",6,TKd);
         TabRawat.setSelectedIndex(0);
         TKd.requestFocus();
-        asli = null;
     }
 
     private void getData() {
@@ -2563,10 +2562,9 @@ private void TOmloop1KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
             TdrPJAnak.setText(Valid.SetAngka2(Double.parseDouble(tbJnsPerawatan.getValueAt(tbJnsPerawatan.getSelectedRow(),30).toString())));
             TdrUmum.setText(Valid.SetAngka2(Double.parseDouble(tbJnsPerawatan.getValueAt(tbJnsPerawatan.getSelectedRow(),31).toString())));
             TTotal.setText(Valid.SetAngka2(Double.parseDouble(tbJnsPerawatan.getValueAt(tbJnsPerawatan.getSelectedRow(),32).toString())));
-            kdpnj.setSelectedItem(Sequel.cariIsi("select penjab.png_jawab from paket_operasi inner join penjab on penjab.kd_pj=paket_operasi.kd_pj where kode_paket=?", tbJnsPerawatan.getValueAt(tbJnsPerawatan.getSelectedRow(),1).toString()));
+            kdpnj.setSelectedItem(Sequel.cariIsi("select concat(penjab.kd_pj,' - ',penjab.png_jawab) from paket_operasi inner join penjab on penjab.kd_pj=paket_operasi.kd_pj where kode_paket=?", tbJnsPerawatan.getValueAt(tbJnsPerawatan.getSelectedRow(),1).toString()));
             nmpnj.setText(tbJnsPerawatan.getValueAt(tbJnsPerawatan.getSelectedRow(),33).toString());
         }
-        asli = nilaiEdit();
     }
 
 
@@ -2725,7 +2723,9 @@ private void TOmloop1KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
 
     private String kdPj() {
         if (kdpnj.getSelectedItem() == null) {return "";}
-        return Sequel.cariIsi("select kd_pj from penjab where png_jawab=?", kdpnj.getSelectedItem().toString());
+        String s = kdpnj.getSelectedItem().toString();
+        int i = s.indexOf(" - ");
+        return i < 0 ? s : s.substring(0, i);
     }
 
     private java.util.List<Integer> barisCek() {
@@ -2736,33 +2736,15 @@ private void TOmloop1KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
         return l;
     }
 
-    private String[] nilaiEdit() {
-        return new String[]{TKd.getText(), TNm.getText(), TOperator1.getText(), TOperator2.getText(), TOperator3.getText(), TAsisOperator1.getText(), TAsisOperator2.getText(), TAsisOperator3.getText(), TInstrumen.getText(), TAnak.getText(), TResusitas.getText(), Kategori.getSelectedItem().toString(), TAlat.getText(), TAnastesi.getText(), TAsisAnastesi.getText(), TAsisAnastesi1.getText(), TBidan1.getText(), TBidan2.getText(), TBidan3.getText(), TPerawatLuar.getText(), TSewaOK.getText(), TAkomodasi.getText(), TBagianRS.getText(), TOmloop1.getText(), TOmloop2.getText(), TOmloop3.getText(), TOmloop4.getText(), TOmloop5.getText(), TSarpras.getText(), TdrPJAnak.getText(), TdrUmum.getText(), kdPj(), Kelas.getSelectedItem().toString()};
-    }
-
     private boolean bulkEdit(java.awt.event.ActionEvent evt) {
         java.util.List<Integer> pilih = barisCek();
-        if (asli == null || tbJnsPerawatan.getSelectedRow() == -1 || pilih.isEmpty()) {return false;}
-        String[] kol = {"kode_paket", "nm_perawatan", "operator1", "operator2", "operator3", "asisten_operator1", "asisten_operator2", "asisten_operator3", "instrumen", "dokter_anak", "perawaat_resusitas", "kategori", "alat", "dokter_anestesi", "asisten_anestesi", "asisten_anestesi2", "bidan", "bidan2", "bidan3", "perawat_luar", "sewa_ok", "akomodasi", "bagian_rs", "omloop", "omloop2", "omloop3", "omloop4", "omloop5", "sarpras", "dokter_pjanak", "dokter_umum", "kd_pj", "kelas"};
-        String[] baru = nilaiEdit();
-        boolean ada = false;
+        if (pilih.isEmpty() || kdpnj.getSelectedItem() == null) {return false;}
+        String kd = kdPj();
+        if (kd.equals("")) {return false;}
         for (int r : pilih) {
-            StringBuilder set = new StringBuilder();
-            java.util.ArrayList<String> val = new java.util.ArrayList<String>();
-            for (int k = 1; k < kol.length; k++) {
-                if (!baru[k].trim().equals(asli[k].trim())) {
-                    set.append(kol[k]).append("=?,");
-                    val.add(baru[k]);
-                }
-            }
-            if (val.isEmpty()) {continue;}
-            ada = true;
-            set.append(kol[0]).append("=?");
-            val.add(tbJnsPerawatan.getValueAt(r, 1).toString());
-            Sequel.mengedit("paket_operasi", kol[0] + "=?", set.toString(), val.size(), val.toArray(new String[val.size()]));
+            Sequel.mengedit("paket_operasi", "kode_paket=?", "kd_pj=?", 2, new String[]{kd, tbJnsPerawatan.getValueAt(r, 1).toString()});
         }
-        if (ada == false) {return false;}
-        if (tabMode.getRowCount() != 0) {BtnCariActionPerformed(evt);}
+        BtnCariActionPerformed(evt);
         emptTeks();
         return true;
     }
