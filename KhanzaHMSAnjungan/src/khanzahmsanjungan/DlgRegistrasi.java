@@ -870,7 +870,7 @@ public class DlgRegistrasi extends javax.swing.JDialog {
     public void setPasien(String norm,String kodepoli,String kddokter){
         LblNoRm.setText(norm);
         try {
-            ps.setString(1,Valid.SetTgl(Tanggal.getSelectedItem()+""));
+            ps.setString(1,Tanggal.getSelectedItem()+""); // Tanggal display format already yyyy-MM-dd (see line 216)
             ps.setString(2,norm);
             rs=ps.executeQuery();
             if(rs.next()){
