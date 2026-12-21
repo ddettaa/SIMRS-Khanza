@@ -1,22 +1,43 @@
 package rekammedis;
 
-import fungsi.akses;
 import fungsi.koneksiDB;
 import fungsi.validasi;
 import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileOutputStream;
+import java.io.InputStream;
 import java.io.OutputStreamWriter;
 import java.nio.charset.StandardCharsets;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.util.Base64;
 import javax.swing.JOptionPane;
 
 /**
- * Cetak Checklist Trombolisis & skrining NIHSS ke file HTML A4 portrait (siap print jadi PDF).
- * Teks kriteria / opsi skala diambil dari formulir asli (PDF) supaya hasil cetak sama dengan kertas.
+ * Cetak Checklist Trombolisis & skrining NIHSS (Stroke) ke file HTML A4 portrait (siap print jadi
+ * PDF). Layout mengikuti 2 formulir asli RSUD H. Badaruddin Kasim: kop + logo di kiri, identitas
+ * pasien di kanan, judul, tabel bergaris hitam, catatan.
  */
 public class CetakSkriningStroke {
+
+    /** Kop surat Checklist Trombolisis: {nama RS (bold), alamat, telp, email}. */
+    private static final String[] KOP_TROMBOLISIS = {
+        "RSUD H. BADARUDDIN KASIM",
+        "JL. Tanjung Baru, Desa Maburai, Murung Pudak",
+        "05262021018",
+        "Email: rsudhb.tanjung@gmail.com"
+    };
+
+    /** Kop surat NIHSS (Stroke): {nama RS (bold), alamat, telp, email}. */
+    private static final String[] KOP_NIHSS = {
+        "RSUD H. BADARUDDIN KASIM",
+        "Jalan Tanjung Baru Kec. Murung Pudak Desa Maburai",
+        "05262021018",
+        "Email: rsudhb.tanjung@gmail.com"
+    };
+
+    /** Label blok identitas pasien di kanan kop. */
+    private static final String[] ID_LABEL = {"No. RM :", "Nama :", "Tgl. Lahir :", "NIK :"};
 
     /** {kolom skrining_trombolisis, grup (Induk|Sub), teks kriteria}. Urutan = urutan formulir. */
     private static final String[][] TROMBOLISIS = {
@@ -24,7 +45,7 @@ public class CetakSkriningStroke {
         {"inklusi_diagnosis_klinis", "Kriteria Inklusi", "2. Diagnosis Klinis stroke dengan defisit neurologi yang jelas"},
         {"inklusi_onset", "Kriteria Inklusi", "3. Onset dapat ditentukan dengan jelas, < 4,5 jam (AHA Guideline 2013 & ESO 2009) atau < 6 jam (Zhang, dkk)"},
         {"inklusi_ct_scan", "Kriteria Inklusi", "4. Tidak ada bukti pendarahan intracranial dari CT Scan/MRI (lebih dianjurkan CT Scan)"},
-        {"inklusi_informed_consent", "Kriteria Inklusi", "5. Pasien atau keluarga setuju dan telah menandatangani informed consent."},
+        {"inklusi_informed_consent", "Kriteria Inklusi", "5. Pasien atau keluarga setuju dan telah menandatangani informed consent"},
         {"eksklusi_pendarahan_intrakranial", "Kriteria Ekslusi|Anamnesis", "1. Pendarahan intracranial"},
         {"eksklusi_avm_aneurisma", "Kriteria Ekslusi|Anamnesis", "2. Diagnosis arteriovenous malformation (AVM) atau aneurisma"},
         {"eksklusi_operasi_saraf", "Kriteria Ekslusi|Anamnesis", "3. Operasi bedah saraf, cedera kepala berat, riwayat stroke berat dalam 3 bulan"},
@@ -44,7 +65,7 @@ public class CetakSkriningStroke {
         {"lab_gds", "Kriteria Ekslusi|Laboratorium", "4. GDS > 50 mg/dL atau >400 mg/dL"}
     };
 
-    /** {kolom skrining_nihss, no item, parameter, opsi skala...}. Opsi = teks PDF NIHSS asli. */
+    /** {kolom skrining_nihss, no item, parameter, opsi skala...}. Opsi = teks rubrik PDF NIHSS verbatim. */
     private static final String[][] NIHSS = {
         {"skor_1a", "1a", "Tingkat Kesadaran",
             "0 = Sadar Penuh",
@@ -59,43 +80,43 @@ public class CetakSkriningStroke {
             "0 = Mampu melakukan 2 perintah",
             "1 = Mampu melakukan 1 perintah",
             "2 = Tidak mampu melakukan perintah"},
-        {"skor_2", "2", "Gaze : Gerakan mata konyugat horizontal",
+        {"skor_2", "2", "Gaze : Gerakan mata konyugat horinzontal",
             "0 = Normal",
             "1 = Paresis gaze parsial pada 1 atau 2 mata, terdapat abnormal gaze namun forced deviation atau paresis gaze total tidak ada",
-            "2 = Forced deviation, atau paresis gaze total tidak dapat diatasi dengan maneuver okulosefalik"},
-        // PDF NIHSS asli salah copy-paste (menyalin opsi paresis wajah) -> pakai opsi form yang benar.
+            "2 = Forced deviation, atau paresis gaze total tidaj dapat diatasi dengan maneuver okulosefalik"},
+        // Rubrik baris 3 di PDF asli memang menyalin opsi paresis wajah -> dipertahankan verbatim.
         {"skor_3", "3", "Visual : Lapang pandang pada tes konfrontasi",
             "0 = Tidak ada gangguan",
-            "1 = Hemianopia parsial",
-            "2 = Hemianopia komplit",
-            "3 = Hemianopia bilateral"},
+            "1 = Paralisis minor (sulcus nasolabial rata, asimetri saat tersenyum)",
+            "2 = Paralisis parsial (paralisis total atau near total dari wajah bagian bawah)",
+            "3 = Paralisis komplit dari satu atau kedua sisi wajah (tidak ada gerakan pada sisi wajah atas maupun bawah)."},
         {"skor_4", "4", "Paresis Wajah",
             "0 = Normal",
             "1 = Paralisis minor (sulcus nasolabial rata, asimetri saat tersenyum)",
             "2 = Paralisis parsial (paralisis total atau near total dari wajah bagian bawah)",
             "3 = Paralisis komplit dari satu atau kedua sisi wajah (tidak ada gerakan pada sisi wajah atas maupun bawah)."},
-        {"skor_5a", "5a", "Motorik Lengan - Kanan",
+        {"skor_5a", "5a", "Motorik Lengan",
             "0 = Tidak ada drift : lengan dapat diangkat 90 (45)\u00b0, selama minimal 10 detik penuh",
             "1 = Drift, lengan dapat diangkat 90 (45) namun turun sebelum 10 detik, tidak mengenai tempat tidur",
             "2 = Ada upaya melawan gravitasi : lengan tidak dapat diangkat atau dipertahankan dalam posisi 90 (45)\u00b0, jatuh mengenai tempat tidur, namun ada upaya melawan gravitasi",
             "3 = Tidak ada upaya melawan gravitasi, tidak mampu mengangkat, hanya bergeser",
             "4 = Tidak ada gerakan",
             "UN = Amputasi atau fusi sendi, jelaskan..."},
-        {"skor_5b", "5b", "Motorik Lengan - Kiri",
+        {"skor_5b", "5b", "Motorik Lengan",
             "0 = Tidak ada drift : lengan dapat diangkat 90 (45)\u00b0, selama minimal 10 detik penuh",
             "1 = Drift, lengan dapat diangkat 90 (45) namun turun sebelum 10 detik, tidak mengenai tempat tidur",
             "2 = Ada upaya melawan gravitasi : lengan tidak dapat diangkat atau dipertahankan dalam posisi 90 (45)\u00b0, jatuh mengenai tempat tidur, namun ada upaya melawan gravitasi",
             "3 = Tidak ada upaya melawan gravitasi, tidak mampu mengangkat, hanya bergeser",
             "4 = Tidak ada gerakan",
             "UN = Amputasi atau fusi sendi, jelaskan..."},
-        {"skor_6a", "6a", "Motorik Tungkai - Kanan",
+        {"skor_6a", "6a", "Motorik Tungkai",
             "0 = Tidak ada drift : tungkai dapat dipertahankan dalam posisi 30\u00b0 minimal 5 detik",
             "1 = Drift : tungkai jatuh persis 5 detik, namun tidak mengenai tempat tidur",
             "2 = Ada upaya melawan gravitasi : tungkai jatuh mengenai tempat tidur dalam 5 detik, namun ada upaya melawan gravitasi.",
             "3 = Tidak ada upaya melawan gravitasi",
             "4 = Tidak ada gerakan",
             "UN = amputasi atau fusi sendi, jelaskan..."},
-        {"skor_6b", "6b", "Motorik Tungkai - Kiri",
+        {"skor_6b", "6b", "Motorik Tungkai",
             "0 = Tidak ada drift : tungkai dapat dipertahankan dalam posisi 30\u00b0 minimal 5 detik",
             "1 = Drift : tungkai jatuh persis 5 detik, namun tidak mengenai tempat tidur",
             "2 = Ada upaya melawan gravitasi : tungkai jatuh mengenai tempat tidur dalam 5 detik, namun ada upaya melawan gravitasi.",
@@ -137,35 +158,36 @@ public class CetakSkriningStroke {
     };
 
     private static final String CSS =
-            "@page { size: A4 portrait; margin: 1.2cm; }\n"
-            + "body { font-family: Arial, Helvetica, sans-serif; font-size: 10pt; color: #000; margin: 0; "
+            "@page { size: A4 portrait; margin: 1cm; }\n"
+            + "body { font-family: Arial, Helvetica, sans-serif; font-size: 11px; color: #000; margin: 0; "
             + "-webkit-print-color-adjust: exact; print-color-adjust: exact; }\n"
             + "table { border-collapse: collapse; }\n"
-            + "td, th { padding: 2px 4px; vertical-align: top; }\n"
-            + ".kop { width: 100%; border-bottom: 2px solid #000; margin-bottom: 8px; }\n"
-            + ".rs { font-size: 14pt; font-weight: bold; }\n"
+            + "td, th { padding: 1px 3px; vertical-align: top; }\n"
+            + ".kop { width: 100%; border-bottom: 2px solid #000; margin-bottom: 6px; }\n"
+            + ".kop td { border: 0; padding: 0 2px 1px; vertical-align: top; }\n"
+            + ".rs { font-size: 15px; font-weight: bold; }\n"
             + ".id { width: 100%; }\n"
-            + ".id td { padding: 1px 2px; }\n"
-            + ".lbl { width: 34%; }\n"
-            + ".judul { text-align: center; font-size: 12pt; font-weight: bold; text-decoration: underline; margin: 8px 0 4px; }\n"
-            + ".tgl { text-align: right; margin-bottom: 4px; }\n"
-            + ".tbl { width: 100%; }\n"
-            + ".tbl td, .tbl th { border: 1px solid #000; }\n"
-            + ".tbl th { background: #e8e8e8; text-align: center; }\n"
-            + ".sec { font-weight: bold; background: #e8e8e8; }\n"
-            + ".grup { font-weight: bold; font-style: italic; padding-left: 16px; }\n"
-            + ".kriteria { width: 84%; }\n"
-            + ".ket { width: 16%; text-align: center; font-size: 12pt; }\n"
-            + ".no { width: 6%; text-align: center; }\n"
-            + ".skala { width: 50%; }\n"
-            + ".skor { width: 8%; text-align: center; font-weight: bold; }\n"
-            + ".total { font-weight: bold; text-align: right; }\n"
-            + ".skorTotal { text-align: center; }\n"
-            + ".note { margin-top: 8px; font-size: 9pt; }\n"
-            + ".ttd { width: 42%; margin-top: 6px; }\n"
-            + ".tengah { text-align: center; }\n"
-            + ".clear { clear: both; }\n"
-            + ".kesimpulan { margin-top: 8px; font-weight: bold; }\n";
+            + ".id td { padding: 0 2px; }\n"
+            + ".lbl { white-space: nowrap; }\n"
+            + ".judul { text-align: center; font-size: 14px; font-weight: bold; margin: 8px 0 3px; }\n"
+            + ".tbl { width: 100%; table-layout: fixed; }\n"
+            + ".tbl td, .tbl th { border: 1px solid #000; padding: 2px 4px; font-size: 10px; }\n"
+            + ".tbl th { font-weight: bold; text-align: center; }\n"
+            + ".kiri { text-align: left; }\n"
+            + ".ctr { text-align: center; }\n"
+            + ".sec, .grup { font-weight: bold; }\n"
+            + ".grup { padding-left: 14px; }\n"
+            + ".centang { text-align: center; font-size: 13px; }\n"
+            + ".skor { text-align: center; }\n"
+            + ".lblskor { margin-right: 3px; }\n"
+            + ".kecil, .tbl th .kecil { font-size: 9px; font-weight: normal; }\n"
+            + ".kena { background: #d9d9d9; }\n"
+            + ".note { margin-top: 6px; font-size: 10px; }\n"
+            + ".kaki { margin-top: 6px; font-size: 10px; }\n"
+            + ".kaki div { margin-top: 2px; }\n";
+
+    /** Data URI logo RSUD (di-cache; null = belum dibaca). */
+    private static String LOGO;
 
     private CetakSkriningStroke() {
     }
@@ -190,7 +212,7 @@ public class CetakSkriningStroke {
                         nilai[i] = rs.getString(TROMBOLISIS[i][0]);
                     }
                     nip = rs.getString("nip");
-                    tanggal = tgl(rs.getString("tanggal"));
+                    tanggal = tglID(rs.getString("tanggal"));
                     kesimpulan = rs.getString("kesimpulan");
                 }
             }
@@ -205,37 +227,32 @@ public class CetakSkriningStroke {
         }
 
         StringBuilder h = new StringBuilder(8192);
-        h.append(kop(pasien(nr)));
+        h.append(kop(KOP_TROMBOLISIS, pasien(nr)));
         h.append("<div class='judul'>CHECKLIST TROMBOLISIS</div>");
         h.append("<table class='tbl'>");
-        h.append("<tr><th class='kriteria'>Checklist Trombolisis</th><th class='ket'>Keterangan</th></tr>");
+        h.append("<colgroup><col style='width:64.2%'><col style='width:8.6%'><col style='width:27.2%'></colgroup>");
+        h.append("<tr><th class='kiri'>Checklist Trombolisis</th><th></th><th>Keterangan</th></tr>");
         String induk = "", sub = "";
         for (int i = 0; i < TROMBOLISIS.length; i++) {
             String[] g = TROMBOLISIS[i][1].split("\\|", -1);
             if (!g[0].equals(induk)) {
                 induk = g[0];
                 sub = "";
-                h.append("<tr><td colspan='2' class='sec'>").append(esc(induk)).append("</td></tr>");
+                h.append("<tr><td colspan='3' class='sec'>").append(esc(induk)).append("</td></tr>");
             }
             if (g.length > 1 && !g[1].equals(sub)) {
                 sub = g[1];
-                h.append("<tr><td colspan='2' class='grup'>").append(esc(sub)).append("</td></tr>");
+                h.append("<tr><td colspan='3' class='grup'>").append(esc(sub)).append("</td></tr>");
             }
-            boolean ya = nilai[i] != null && "Ya".equalsIgnoreCase(nilai[i].trim());
-            h.append("<tr><td class='kriteria'>").append(esc(TROMBOLISIS[i][2])).append("</td>")
-                    .append("<td class='ket'>").append(ya ? "\u2713" : "\u2717").append("</td></tr>");
+            String v = nilai[i] == null ? "" : nilai[i].trim();
+            String tanda = "Ya".equalsIgnoreCase(v) ? "\u2713" : ("Tidak".equalsIgnoreCase(v) ? "\u2717" : "");
+            h.append("<tr><td>").append(esc(TROMBOLISIS[i][2])).append("</td>")
+                    .append("<td class='centang'>").append(tanda).append("</td>")
+                    .append("<td></td></tr>");
         }
         h.append("</table>");
-
         h.append("<div class='note'>NOTE : Seluruh kriteria inklusi harus positif dan seluruh kriteria eksklusi harus negatif</div>");
-        h.append("<table class='ttd' align='right'>");
-        h.append("<tr><td>Tanggal Pemeriksaan : ").append(esc(tanggal)).append("</td></tr>");
-        h.append("<tr><td class='tengah'>Petugas,</td></tr>");
-        h.append("<tr><td height='54'>&nbsp;</td></tr>");
-        h.append("<tr><td class='tengah'>").append(esc(petugas(nip))).append("</td></tr>");
-        h.append("</table>");
-        h.append("<div class='clear'></div>");
-        h.append("<div class='kesimpulan'>Kesimpulan : ").append(esc(kesimpulan)).append("</div>");
+        h.append(kaki(kesimpulan, tanggal, petugas(nip)));
 
         tulis("Checklist Trombolisis", h.toString(), "DataSkriningTrombolisis" + nr.replace("/", "") + ".html");
     }
@@ -260,7 +277,7 @@ public class CetakSkriningStroke {
                         nilai[i] = rs.getString(NIHSS[i][0]);
                     }
                     nip = rs.getString("nip");
-                    tanggal = tgl(rs.getString("tanggal"));
+                    tanggal = tglID(rs.getString("tanggal"));
                     total = rs.getString("total");
                     kesimpulan = rs.getString("kesimpulan");
                 }
@@ -274,19 +291,27 @@ public class CetakSkriningStroke {
             JOptionPane.showMessageDialog(null, "Data belum disimpan...");
             return;
         }
+        String tglTeks = tanggal == null ? "" : tanggal.trim();
+        String totalTeks = total == null ? "" : total.trim();
 
         StringBuilder h = new StringBuilder(16384);
-        h.append(kop(pasien(nr)));
+        h.append(kop(KOP_NIHSS, pasien(nr)));
         h.append("<div class='judul'>NIHSS (STROKE)</div>");
-        h.append("<div class='tgl'>TANGGAL PEMERIKSAAN : ").append(esc(tanggal)).append("</div>");
         h.append("<table class='tbl'>");
-        h.append("<tr><th class='no'>No</th><th width='24%'>PARAMETER YANG DINILAI</th><th>SKALA</th>")
-                .append("<th class='skor'>SKOR</th></tr>");
+        h.append("<colgroup><col style='width:4.8%'><col style='width:15.4%'>"
+                + "<col style='width:42.8%'><col style='width:37.1%'></colgroup>");
+        h.append("<tr><th rowspan='2'>No</th><th rowspan='2'>PARAMETER YANG DINILAI</th>"
+                + "<th rowspan='2'>SKALA</th><th>TANGGAL PEMERIKSAAN</th></tr>");
+        h.append("<tr><th>SKOR");
+        if (!tglTeks.isEmpty()) {
+            h.append("<div class='kecil'>").append(esc(tglTeks)).append("</div>");
+        }
+        h.append("</th></tr>");
         for (int i = 0; i < NIHSS.length; i++) {
             String dipilih = nilai[i] == null ? "" : nilai[i].trim();
-            h.append("<tr><td class='no'>").append(esc(NIHSS[i][1])).append("</td>")
+            h.append("<tr><td class='ctr'>").append(esc(NIHSS[i][1])).append("</td>")
                     .append("<td>").append(esc(NIHSS[i][2])).append("</td>")
-                    .append("<td class='skala'>");
+                    .append("<td>");
             for (int k = 3; k < NIHSS[i].length; k++) {
                 if (k > 3) {
                     h.append("<br>");
@@ -297,54 +322,101 @@ public class CetakSkriningStroke {
                     h.append(esc(NIHSS[i][k]));
                 }
             }
-            h.append("</td><td class='skor'>").append(esc(dipilih)).append("</td></tr>");
+            h.append("</td><td class='skor'>");
+            String label = labelSkor(NIHSS[i][1]);
+            if (!label.isEmpty()) {
+                h.append("<span class='lblskor'>").append(label).append("</span>");
+            }
+            h.append(dipilih.isEmpty() ? "" : "<b>" + esc(dipilih) + "</b>");
+            h.append("</td></tr>");
         }
-        h.append("<tr><td colspan='3' class='total'>TOTAL</td><td class='total skorTotal'>")
-                .append(esc(total)).append("</td></tr>");
+        h.append("<tr><td></td><td><b>TOTAL</b></td><td></td><td class='skor'><b>")
+                .append(esc(totalTeks)).append("</b></td></tr>");
         h.append("</table>");
 
         h.append("<table class='tbl' style='width:60%;margin-top:10px'>");
+        h.append("<colgroup><col style='width:30%'><col style='width:70%'></colgroup>");
         h.append("<tr><th>NIHSS Total</th><th>Derajat beratnya Stroke</th></tr>");
         for (String[] d : DERAJAT) {
-            if (d[1].equalsIgnoreCase(kesimpulan == null ? "" : kesimpulan.trim())) {
-                h.append("<tr><td><b>").append(esc(d[0])).append("</b></td><td><b>").append(esc(d[1]))
-                        .append("</b></td></tr>");
-            } else {
-                h.append("<tr><td>").append(esc(d[0])).append("</td><td>").append(esc(d[1])).append("</td></tr>");
-            }
+            boolean kena = cocok(d, totalTeks, kesimpulan);
+            h.append("<tr").append(kena ? " class='kena'" : "").append("><td class='ctr'>")
+                    .append(kena ? "<b>" + esc(d[0]) + "</b>" : esc(d[0])).append("</td><td>")
+                    .append(kena ? "<b>" + esc(d[1]) + "</b>" : esc(d[1])).append("</td></tr>");
         }
         h.append("</table>");
-
-        h.append("<table class='ttd' align='right'>");
-        h.append("<tr><td class='tengah'>Petugas,</td></tr>");
-        h.append("<tr><td height='54'>&nbsp;</td></tr>");
-        h.append("<tr><td class='tengah'>").append(esc(petugas(nip))).append("</td></tr>");
-        h.append("</table>");
+        h.append(kaki(kesimpulan, tglTeks, petugas(nip)));
 
         tulis("NIHSS (Stroke)", h.toString(), "DataSkriningNihss" + nr.replace("/", "") + ".html");
     }
 
-    /** Kop surat RS (kiri) + identitas pasien (kanan). */
-    private static String kop(String[] p) {
-        StringBuilder h = new StringBuilder();
+    /** Label skor di dalam sel SKOR (baris 5 & 6 di PDF punya dua sisi: kanan/kiri). */
+    private static String labelSkor(String no) {
+        switch (no) {
+            case "5a": return "KANAN:";
+            case "5b": return "KIRI:";
+            case "6a": return "Kanan:";
+            case "6b": return "Kiri:";
+            default: return "";
+        }
+    }
+
+    /** Baris derajat yang cocok dengan total pasien (fallback: teks kesimpulan). */
+    private static boolean cocok(String[] d, String total, String kesimpulan) {
+        try {
+            int n = Integer.parseInt(total.trim());
+            String[] r = d[0].split("-");
+            int a = Integer.parseInt(r[0]);
+            int b = r.length > 1 ? Integer.parseInt(r[1]) : a;
+            return n >= a && n <= b;
+        } catch (Exception e) {
+            return kesimpulan != null && d[1].equalsIgnoreCase(kesimpulan.trim());
+        }
+    }
+
+    /** Kop surat: logo + nama/alamat RS (kiri) dan identitas pasien (kanan). */
+    private static String kop(String[] teks, String[] p) {
+        String logo = logo();
+        StringBuilder h = new StringBuilder(512);
         h.append("<table class='kop' cellpadding='0' cellspacing='0'><tr>");
-        h.append("<td width='55%' valign='top'>")
-                .append("<div class='rs'>").append(esc(akses.getnamars())).append("</div>")
-                .append("<div>").append(esc(akses.getalamatrs())).append("</div>")
-                .append("<div>").append(esc(akses.getkontakrs())).append("</div>")
-                .append("<div>Email: ").append(esc(akses.getemailrs())).append("</div>")
-                .append("</td>");
-        h.append("<td width='45%' valign='top'><table class='id'>");
-        baris(h, "No. RM", p[0]);
-        baris(h, "Nama", p[1]);
-        baris(h, "Tgl. Lahir", p[2]);
-        baris(h, "NIK", p[3]);
+        if (!logo.isEmpty()) {
+            h.append("<td width='58'><img src='").append(logo).append("' width='52' alt=''></td>");
+        }
+        h.append("<td>");
+        h.append("<div class='rs'>").append(esc(teks[0])).append("</div>");
+        for (int i = 1; i < teks.length; i++) {
+            h.append("<div>").append(esc(teks[i])).append("</div>");
+        }
+        h.append("</td>");
+        h.append("<td width='40%'><table class='id'>");
+        for (int i = 0; i < ID_LABEL.length; i++) {
+            h.append("<tr><td class='lbl'>").append(esc(ID_LABEL[i])).append("</td>")
+                    .append("<td>").append(esc(p[i])).append("</td></tr>");
+        }
         h.append("</table></td></tr></table>");
         return h.toString();
     }
 
-    private static void baris(StringBuilder h, String label, String nilai) {
-        h.append("<tr><td class='lbl'>").append(esc(label)).append("</td><td>: ").append(esc(nilai)).append("</td></tr>");
+    /** Blok kecil Kesimpulan / Tanggal / Petugas di bawah tabel. */
+    private static String kaki(String kesimpulan, String tanggal, String petugas) {
+        return "<div class='kaki'>"
+                + "<div>Kesimpulan: " + esc(teks(kesimpulan)) + "</div>"
+                + "<div>Tanggal: " + esc(tanggal) + "&nbsp;&nbsp; Petugas: " + esc(petugas) + "</div>"
+                + "</div>";
+    }
+
+    /** Data URI logo RSUD (di-cache sekali baca). Kosong kalau resource tidak ada. */
+    private static String logo() {
+        if (LOGO == null) {
+            LOGO = "";
+            try (InputStream in = CetakSkriningStroke.class.getResourceAsStream("/picture/logo_rsud_hbk.png")) {
+                if (in != null) {
+                    LOGO = "data:image/png;base64," + Base64.getEncoder().encodeToString(in.readAllBytes());
+                }
+            } catch (Exception e) {
+                System.out.println("Notifikasi : " + e);
+            }
+        }
+        return LOGO;
     }
 
     /** {no_rkm_medis, nm_pasien, tgl_lahir, no_ktp} untuk no_rawat. */
@@ -359,7 +431,7 @@ public class CetakSkriningStroke {
                 if (rs.next()) {
                     p[0] = teks(rs.getString("no_rkm_medis"));
                     p[1] = teks(rs.getString("nm_pasien"));
-                    p[2] = teks(rs.getString("tgl_lahir"));
+                    p[2] = teks(tglID(rs.getString("tgl_lahir")));
                     p[3] = teks(rs.getString("no_ktp"));
                 }
             }
@@ -429,10 +501,13 @@ public class CetakSkriningStroke {
         return b.toString();
     }
 
-    /** Buang pecahan detik ".0" dari kolom datetime. */
-    private static String tgl(String s) {
-        String t = teks(s);
-        return t.endsWith(".0") ? t.substring(0, t.length() - 2) : t;
+    /** Tanggal DB "yyyy-MM-dd ..." -> "dd-MM-yyyy"; format lain/kosong dikembalikan apa adanya. */
+    private static String tglID(String s) {
+        String t = s == null ? "" : s.trim();
+        if (t.length() >= 10 && t.charAt(4) == '-' && t.charAt(7) == '-') {
+            return t.substring(8, 10) + "-" + t.substring(5, 7) + "-" + t.substring(0, 4);
+        }
+        return t;
     }
 
     private static String teks(String s) {
