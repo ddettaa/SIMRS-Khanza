@@ -229,6 +229,7 @@ import rekammedis.RMSkriningAdiksiNikotin;
 import rekammedis.RMSkriningAnemia;
 import rekammedis.RMSkriningCURB65;
 import rekammedis.RMSkriningDiabetesMelitus;
+import rekammedis.RMSkriningNIHSS;
 import rekammedis.RMSkriningFrailtySyndrome;
 import rekammedis.RMSkriningHipertensi;
 import rekammedis.RMSkriningIndraPendengaran;
@@ -257,6 +258,7 @@ import rekammedis.RMSkriningRisikoKankerServiks;
 import rekammedis.RMSkriningSRQ;
 import rekammedis.RMSkriningTBC;
 import rekammedis.RMSkriningTalasemia;
+import rekammedis.RMSkriningTrombolisis;
 import rekammedis.RMTimeOutSebelumInsisi;
 import rekammedis.RMTransferPasienAntarRuang;
 import rekammedis.RMUjiFungsiKFR;
@@ -17393,6 +17395,50 @@ private void MnLaporanRekapKunjunganBulananPoliActionPerformed(java.awt.event.Ac
         }
     }
     
+    private void MnSkriningTrombolisisActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnSkriningTrombolisisActionPerformed
+        if(tabMode.getRowCount()==0){
+            JOptionPane.showMessageDialog(null,"Maaf, table masih kosong...!!!!");
+            TNoReg.requestFocus();
+        }else if(TPasien.getText().trim().equals("")){
+            JOptionPane.showMessageDialog(null,"Maaf, Silahkan anda pilih dulu dengan menklik data pada table...!!!");
+            tbPetugas.requestFocus();
+        }else{
+            if(tbPetugas.getSelectedRow()!= -1){
+                this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+                RMSkriningTrombolisis form=new RMSkriningTrombolisis(null,false);
+                form.isCek();
+                form.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+                form.setLocationRelativeTo(internalFrame1);
+                form.emptTeks();
+                form.setNoRm(TNoRw.getText(),DTPCari2.getDate());
+                form.setVisible(true);
+                this.setCursor(Cursor.getDefaultCursor());
+            }
+        }
+    }//GEN-LAST:event_MnSkriningTrombolisisActionPerformed
+
+    private void MnSkriningNIHSSActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnSkriningNIHSSActionPerformed
+        if(tabMode.getRowCount()==0){
+            JOptionPane.showMessageDialog(null,"Maaf, table masih kosong...!!!!");
+            TNoReg.requestFocus();
+        }else if(TPasien.getText().trim().equals("")){
+            JOptionPane.showMessageDialog(null,"Maaf, Silahkan anda pilih dulu dengan menklik data pada table...!!!");
+            tbPetugas.requestFocus();
+        }else{
+            if(tbPetugas.getSelectedRow()!= -1){
+                this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+                RMSkriningNIHSS form=new RMSkriningNIHSS(null,false);
+                form.isCek();
+                form.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+                form.setLocationRelativeTo(internalFrame1);
+                form.emptTeks();
+                form.setNoRm(TNoRw.getText(),DTPCari2.getDate());
+                form.setVisible(true);
+                this.setCursor(Cursor.getDefaultCursor());
+            }
+        }
+    }//GEN-LAST:event_MnSkriningNIHSSActionPerformed
+
     private void MnSkriningGiziKehamilanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ppSkriningGiziBtnPrintActionPerformed
         if(tabMode.getRowCount()==0){
             JOptionPane.showMessageDialog(null,"Maaf, data registrasi sudah habis...!!!!");
@@ -18313,6 +18359,8 @@ private void MnLaporanRekapKunjunganBulananPoliActionPerformed(java.awt.event.Ac
     private widget.MenuItem MnPermintaanRadiologi1;
     private widget.MenuItem MnPermintaanRanap;
     private widget.MenuItem MnPermintaanRanap1;
+    private widget.MenuItem MnSkriningTrombolisis;
+    private widget.MenuItem MnSkriningNIHSS;
     private widget.MenuItem MnPernyataanPasienUmum;
     private widget.MenuItem MnPersetujuanPenolakanTindakan;
     private widget.MenuItem MnPersetujuanPenundaanPelayanan;
@@ -20034,6 +20082,32 @@ private void MnLaporanRekapKunjunganBulananPoliActionPerformed(java.awt.event.Ac
         MnPermintaanKonsultasiPerawat.setName("MnPermintaanKonsultasiPerawat");
         MnPermintaanKonsultasiPerawat.setPreferredSize(new java.awt.Dimension(210, 26));
         MnPermintaanKonsultasiPerawat.addActionListener(this::MnPermintaanKonsultasiPerawatActionPerformed);
+
+        MnSkriningTrombolisis = new widget.MenuItem();
+        MnSkriningTrombolisis.setBackground(new java.awt.Color(255, 255, 254));
+        MnSkriningTrombolisis.setFont(new java.awt.Font("Tahoma", 0, 11));
+        MnSkriningTrombolisis.setForeground(new java.awt.Color(50, 50, 50));
+        MnSkriningTrombolisis.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png")));
+        MnSkriningTrombolisis.setText("Checklist Trombolisis");
+        MnSkriningTrombolisis.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        MnSkriningTrombolisis.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+        MnSkriningTrombolisis.setName("MnSkriningTrombolisis");
+        MnSkriningTrombolisis.setPreferredSize(new java.awt.Dimension(210, 26));
+        MnSkriningTrombolisis.addActionListener(this::MnSkriningTrombolisisActionPerformed);
+        MnPermintaan.add(MnSkriningTrombolisis);
+
+        MnSkriningNIHSS = new widget.MenuItem();
+        MnSkriningNIHSS.setBackground(new java.awt.Color(255, 255, 254));
+        MnSkriningNIHSS.setFont(new java.awt.Font("Tahoma", 0, 11));
+        MnSkriningNIHSS.setForeground(new java.awt.Color(50, 50, 50));
+        MnSkriningNIHSS.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png")));
+        MnSkriningNIHSS.setText("Skrining NIHSS (Stroke)");
+        MnSkriningNIHSS.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        MnSkriningNIHSS.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+        MnSkriningNIHSS.setName("MnSkriningNIHSS");
+        MnSkriningNIHSS.setPreferredSize(new java.awt.Dimension(210, 26));
+        MnSkriningNIHSS.addActionListener(this::MnSkriningNIHSSActionPerformed);
+        MnPermintaan.add(MnSkriningNIHSS);
         
         MnDataKonsultasiMedik = new widget.MenuItem();
         MnDataKonsultasiMedik.setBackground(new java.awt.Color(255, 255, 254));
