@@ -254,7 +254,7 @@ public final class akses {
             penilaian_awal_medis_ralan_jantung=false,penilaian_awal_medis_ralan_urologi=false,hasil_pemeriksaan_treadmill=false,hasil_pemeriksaan_echo_pediatrik=false,
             template_pelaksanaan_informasi_edukasi=false,skrining_instrumen_esat=false,penilaian_awal_medis_ranap_jantung=false,e_eksekutif=false,penugasan_pengujian_sampel_lab_kesehatan_lingkungan=false,
             hasil_pengujian_sampel_lab_kesehatan_lingkungan=false,verifikasi_pengujian_sampel_lab_kesehatan_lingkungan=false,validasi_pengujian_sampel_lab_kesehatan_lingkungan=false,
-            rekap_pelayanan_lab_kesehatan_lingkungan=false,pembayaran_pengujian_sampel_lab_kesehatan_lingkungan=false,skrining_curb65=false,bpjs_potensi_prb=false,
+            rekap_pelayanan_lab_kesehatan_lingkungan=false,pembayaran_pengujian_sampel_lab_kesehatan_lingkungan=false,skrining_curb65=false,skrining_nihss=false,skrining_trombolisis=false,bpjs_potensi_prb=false,
             bpjs_riwayat_pelayanan_obat=false,skrining_gizi_kehamilan=false,bpjs_rekap_peserta_prb_apotek=false,serah_terima_anggota_tubuh_barang=false,pcra_icra_jenis_aktivitas_proyek=false,
             pcra_icra_lokasi_kelompok_risiko_area=false,pcra_icra_kelas_risiko_pencegahan=false,pcra_icra_tindakan_pengendalian=false,pcra_icra_identifkasi_risiko_infeksi=false,
             pcra_icra_identifkasi_risiko_keselamatan=false,pcra_icra_identifkasi_risiko_kebakaran=false,pcra_icra_identifkasi_risiko_utilitas=false,bpjs_daftar_resep_apotek=false,
@@ -1463,6 +1463,8 @@ public final class akses {
                         akses.rekap_pelayanan_lab_kesehatan_lingkungan=true;
                         akses.pembayaran_pengujian_sampel_lab_kesehatan_lingkungan=true;
                         akses.skrining_curb65=true;
+                        akses.skrining_nihss=true;
+                        akses.skrining_trombolisis=true;
                         akses.bpjs_potensi_prb=true;
                         akses.bpjs_riwayat_pelayanan_obat=true;
                         akses.skrining_gizi_kehamilan=true;
@@ -2729,6 +2731,8 @@ public final class akses {
                         akses.rekap_pelayanan_lab_kesehatan_lingkungan=rs2.getBoolean("rekap_pelayanan_lab_kesehatan_lingkungan");
                         akses.pembayaran_pengujian_sampel_lab_kesehatan_lingkungan=rs2.getBoolean("pembayaran_pengujian_sampel_lab_kesehatan_lingkungan");
                         akses.skrining_curb65=rs2.getBoolean("skrining_curb65");
+                        akses.skrining_nihss=rs2.getBoolean("skrining_nihss");
+                        akses.skrining_trombolisis=rs2.getBoolean("skrining_trombolisis");
                         akses.bpjs_potensi_prb=rs2.getBoolean("bpjs_potensi_prb");
                         akses.bpjs_riwayat_pelayanan_obat=rs2.getBoolean("bpjs_riwayat_pelayanan_obat");
                         akses.skrining_gizi_kehamilan=rs2.getBoolean("skrining_gizi_kehamilan");
@@ -4017,6 +4021,8 @@ public final class akses {
         akses.rekap_pelayanan_lab_kesehatan_lingkungan=false;
         akses.pembayaran_pengujian_sampel_lab_kesehatan_lingkungan=false;
         akses.skrining_curb65=false;
+        akses.skrining_nihss=false;
+        akses.skrining_trombolisis=false;
         akses.bpjs_potensi_prb=false;
         akses.bpjs_riwayat_pelayanan_obat=false;
         akses.skrining_gizi_kehamilan=false;
@@ -5322,6 +5328,8 @@ public final class akses {
     public static boolean getrekap_pelayanan_lab_kesehatan_lingkungan(){return akses.rekap_pelayanan_lab_kesehatan_lingkungan;}
     public static boolean getpembayaran_pengujian_sampel_lab_kesehatan_lingkungan(){return akses.pembayaran_pengujian_sampel_lab_kesehatan_lingkungan;}
     public static boolean getskrining_curb65(){return akses.skrining_curb65;}
+    public static boolean getskrining_nihss(){return akses.skrining_nihss;}
+    public static boolean getskrining_trombolisis(){return akses.skrining_trombolisis;}
     public static boolean getbpjs_potensi_prb(){return akses.bpjs_potensi_prb;}
     public static boolean getbpjs_riwayat_pelayanan_obat(){return akses.bpjs_riwayat_pelayanan_obat;}
     public static boolean getskrining_gizi_kehamilan(){return akses.skrining_gizi_kehamilan;}

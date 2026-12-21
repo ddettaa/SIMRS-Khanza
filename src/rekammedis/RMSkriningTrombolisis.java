@@ -122,13 +122,16 @@ public class RMSkriningTrombolisis extends JDialog {
         hasil.add(new JLabel(""));
         hasil.add(new JLabel(""));
 
-        JButton btnSimpan = new JButton("Simpan"), btnHapus = new JButton("Hapus"), btnTutup = new JButton("Tutup");
+        JButton btnSimpan = new JButton("Simpan"), btnHapus = new JButton("Hapus"), btnCetak = new JButton("Cetak"),
+                btnTutup = new JButton("Tutup");
         btnSimpan.addActionListener(e -> simpan());
         btnHapus.addActionListener(e -> hapus());
+        btnCetak.addActionListener(e -> CetakSkriningStroke.trombolisis(noRawat));
         btnTutup.addActionListener(e -> dispose());
         JPanel tombol = new JPanel(new FlowLayout(FlowLayout.LEFT, 6, 2));
         tombol.add(btnSimpan);
         tombol.add(btnHapus);
+        tombol.add(btnCetak);
         tombol.add(btnTutup);
 
         JPanel bawah = new JPanel(new BorderLayout(0, 4));
