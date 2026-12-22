@@ -396,6 +396,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
         chkCatatanKeperawatanRalan = new widget.CekBox();
         chkCatatanKeperawatanRanap = new widget.CekBox();
         chkChecklistPemberianFibrinolitik = new widget.CekBox();
+        chkChecklistTrombolisis = new widget.CekBox();
         chkPemantauanPEWSAnak = new widget.CekBox();
         chkPemantauanPEWSDewasa = new widget.CekBox();
         chkPemantauanMOEWSObstetri = new widget.CekBox();
@@ -518,6 +519,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
         chkPenilaianPasienPenyakitMenular = new widget.CekBox();
         chkPenilaianPasienImunitasRendah = new widget.CekBox();
         chkPenilaianPasienKeracunan = new widget.CekBox();
+        chkPenilaianNIHSS = new widget.CekBox();
         chkResume = new widget.CekBox();
         chkTindakanRalanDokter = new widget.CekBox();
         chkTindakanRalanParamedis = new widget.CekBox();
@@ -983,7 +985,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
         FormMenu.setBackground(new java.awt.Color(255, 255, 255));
         FormMenu.setBorder(null);
         FormMenu.setName("FormMenu"); // NOI18N
-        FormMenu.setPreferredSize(new java.awt.Dimension(255, 5040));
+        FormMenu.setPreferredSize(new java.awt.Dimension(255, 5084));
         FormMenu.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.CENTER, 1, 1));
 
         chkSemua.setSelected(true);
@@ -1564,6 +1566,20 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
         chkChecklistPemberianFibrinolitik.setName("chkChecklistPemberianFibrinolitik"); // NOI18N
         chkChecklistPemberianFibrinolitik.setPreferredSize(new java.awt.Dimension(245, 22));
         FormMenu.add(chkChecklistPemberianFibrinolitik);
+
+        chkPenilaianNIHSS.setSelected(true);
+        chkPenilaianNIHSS.setText("Penilaian NIHSS (STROKE)");
+        chkPenilaianNIHSS.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        chkPenilaianNIHSS.setName("chkPenilaianNIHSS"); // NOI18N
+        chkPenilaianNIHSS.setPreferredSize(new java.awt.Dimension(245, 22));
+        FormMenu.add(chkPenilaianNIHSS);
+
+        chkChecklistTrombolisis.setSelected(true);
+        chkChecklistTrombolisis.setText("Checklist Trombolisis");
+        chkChecklistTrombolisis.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        chkChecklistTrombolisis.setName("chkChecklistTrombolisis"); // NOI18N
+        chkChecklistTrombolisis.setPreferredSize(new java.awt.Dimension(245, 22));
+        FormMenu.add(chkChecklistTrombolisis);
 
         chkPemantauanPEWSAnak.setSelected(true);
         chkPemantauanPEWSAnak.setText("Pemantauan PEWS Anak");
@@ -3384,6 +3400,8 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
             chkSkriningInstrumenSDQ.setSelected(true);
             chkSkriningInstrumenSRQ.setSelected(true);
             chkChecklistPemberianFibrinolitik.setSelected(true);
+            chkPenilaianNIHSS.setSelected(true);
+            chkChecklistTrombolisis.setSelected(true);
             chkSkriningKankerKolorektal.setSelected(true);
             chkAsuhanPsikologiKlinis.setSelected(true);
             chkAsuhanMedisRanapNeonatus.setSelected(true);
@@ -3604,6 +3622,8 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
             chkSkriningInstrumenSDQ.setSelected(false);
             chkSkriningInstrumenSRQ.setSelected(false);
             chkChecklistPemberianFibrinolitik.setSelected(false);
+            chkPenilaianNIHSS.setSelected(false);
+            chkChecklistTrombolisis.setSelected(false);
             chkSkriningKankerKolorektal.setSelected(false);
             chkAsuhanPsikologiKlinis.setSelected(false);
             chkAsuhanMedisRanapNeonatus.setSelected(false);
@@ -4367,6 +4387,7 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
     private widget.CekBox chkChecklistKriteriaMasukNICU;
     private widget.CekBox chkChecklistKriteriaMasukPICU;
     private widget.CekBox chkChecklistPemberianFibrinolitik;
+    private widget.CekBox chkChecklistTrombolisis;
     private widget.CekBox chkChecklistPostOperasi;
     private widget.CekBox chkChecklistPreOperasi;
     private widget.CekBox chkDiagnosaPenyakit;
@@ -4429,6 +4450,7 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
     private widget.CekBox chkPenilaianGRACEScore;
     private widget.CekBox chkPenilaianKorbanKekerasan;
     private widget.CekBox chkPenilaianLevelKecemasanRanapAnak;
+    private widget.CekBox chkPenilaianNIHSS;
     private widget.CekBox chkPenilaianPasienImunitasRendah;
     private widget.CekBox chkPenilaianPasienKeracunan;
     private widget.CekBox chkPenilaianPasienPenyakitMenular;
@@ -5090,6 +5112,8 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                     menampilkanSkriningFrailtySyndrome(rs.getString("no_rawat"));
                     menampilkanSkriningTOLAC(rs.getString("no_rawat"));
                     menampilkanChecklistPemberianFibrinolitik(rs.getString("no_rawat"));
+                    menampilkanPenilaianNIHSS(rs.getString("no_rawat"));
+                    menampilkanChecklistTrombolisis(rs.getString("no_rawat"));
                     menampilkanRekonsiliasiObat(rs.getString("no_rawat"));
                     menampilkanKonselingFarmasi(rs.getString("no_rawat"));
                     menampilkanPelayananInformasiObat(rs.getString("no_rawat"));
@@ -39208,6 +39232,220 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
             }
         } catch (Exception e) {
             System.out.println("Notif Penilaian Skor BISHOP : "+e);
+        }
+    }
+
+    private void menampilkanPenilaianNIHSS(String norawat) {
+        try {
+            if(chkPenilaianNIHSS.isSelected()==true){
+                try {
+                    rs2=koneksi.prepareStatement(
+                            "select penilaian_nihss.nip,petugas.nama,penilaian_nihss.tanggal,penilaian_nihss.nilai_kesadaran,penilaian_nihss.nilai_menjawab,penilaian_nihss.nilai_perintah,"+
+                            "penilaian_nihss.nilai_gaze,penilaian_nihss.nilai_visual,penilaian_nihss.nilai_paresis_wajah,penilaian_nihss.nilai_motorik_lengan_kanan,penilaian_nihss.nilai_motorik_lengan_kiri,"+
+                            "penilaian_nihss.nilai_motorik_tungkai_kanan,penilaian_nihss.nilai_motorik_tungkai_kiri,penilaian_nihss.nilai_ataksia,penilaian_nihss.nilai_sensorik,penilaian_nihss.nilai_bahasa,"+
+                            "penilaian_nihss.nilai_disartria,penilaian_nihss.nilai_neglect,penilaian_nihss.total_skor,penilaian_nihss.kesimpulan "+
+                            "from penilaian_nihss inner join petugas on penilaian_nihss.nip=petugas.nip where penilaian_nihss.no_rawat='"+norawat+"' order by penilaian_nihss.tanggal").executeQuery();
+                    if(rs2.next()){
+                        htmlContent.append(
+                          "<tr class='isi'>").append(
+                            "<td valign='top' width='2%'></td>").append(
+                            "<td valign='top' width='18%'>Penilaian NIHSS</td>").append(
+                            "<td valign='top' width='1%' align='center'>:</td>").append(
+                            "<td valign='top' width='79%'>").append(
+                              "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"
+                        );
+                        do{
+                            htmlContent.append(
+                                 "<tr>").append(
+                                    "<td valign='top'>").append(
+                                       "YANG MELAKUKAN PENILAIAN").append(
+                                       "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0px' class='tbl_form'>").append(
+                                          "<tr>").append(
+                                              "<td width='30%' border='0'>Tanggal : ").append(rs2.getString("tanggal")).append("</td>").append(
+                                              "<td width='70%' border='0'>Petugas : ").append(rs2.getString("nip")).append(" ").append(rs2.getString("nama")).append("</td>").append(
+                                          "</tr>").append(
+                                       "</table>").append(
+                                    "</td>").append(
+                                 "</tr>").append(
+                                 "<tr>").append(
+                                    "<td valign='top'>").append(
+                                       "NIHSS (NATIONAL INSTITUTES OF HEALTH STROKE SCALE)").append(
+                                       "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0px' class='tbl_form'>").append(
+                                          "<tr>").append(
+                                              "<td valign='top' width='80%' bgcolor='#FFFAF8' align='center'>Parameter</td>").append(
+                                              "<td valign='top' width='20%' bgcolor='#FFFAF8' align='center'>Nilai</td>").append(
+                                          "</tr>");
+                            String[] kolomNIHSS={"nilai_kesadaran","nilai_menjawab","nilai_perintah","nilai_gaze","nilai_visual","nilai_paresis_wajah","nilai_motorik_lengan_kanan","nilai_motorik_lengan_kiri","nilai_motorik_tungkai_kanan","nilai_motorik_tungkai_kiri","nilai_ataksia","nilai_sensorik","nilai_bahasa","nilai_disartria","nilai_neglect"};
+                            String[] labelNIHSS={"1a. Tingkat Kesadaran","1b. Menjawab Pertanyaan","1c. Mengikuti Perintah","2. Gaze : Gerakan mata konyugat horinzontal","3. Visual : Lapang pandangpada tes konfrontasi","4. Paresis Wajah","5. Motorik Lengan Kanan","5. Motorik Lengan Kiri","6. Motorik Tungkai Kanan","6. Motorik Tungkai Kiri","7. Ataksi anggota gerak","8. Sensorik","9. Bahasa Terbalik","10. Disartria","11. Pengabaian & Inatensi (Neglect)"};
+                            for(int i=0;i<kolomNIHSS.length;i++){
+                                String nilaiNIHSS=rs2.getString(kolomNIHSS[i]);
+                                htmlContent.append(
+                                          "<tr>").append(
+                                              "<td width='80%'>").append(labelNIHSS[i]).append("</td>").append(
+                                              "<td width='20%' align='center'>").append(nilaiNIHSS==null?"":nilaiNIHSS).append("</td>").append(
+                                          "</tr>");
+                            }
+                            htmlContent.append(
+                                          "<tr>").append(
+                                              "<td align='center'><b>Total Skor</b></td>").append(
+                                              "<td align='center'><b>").append(rs2.getString("total_skor")==null?"":rs2.getString("total_skor")).append("</b></td>").append(
+                                          "</tr>");
+                            if(rs2.getString("kesimpulan")!=null){
+                                htmlContent.append(
+                                          "<tr>").append(
+                                              "<td align='center'>Kesimpulan</td>").append(
+                                              "<td align='center'>").append(rs2.getString("kesimpulan")).append("</td>").append(
+                                          "</tr>");
+                            }
+                            htmlContent.append(
+                                       "</table>").append(
+                                    "</td>").append(
+                                 "</tr>");
+                        }while(rs2.next());
+                        htmlContent.append(
+                              "</table>").append(
+                            "</td>").append(
+                          "</tr>");
+                    }
+                } catch (Exception e) {
+                    System.out.println("Notifikasi : "+e);
+                } finally{
+                    if(rs2!=null){
+                        rs2.close();
+                    }
+                }
+            }
+        } catch (Exception e) {
+            System.out.println("Notif Penilaian NIHSS : "+e);
+        }
+    }
+
+    private void menampilkanChecklistTrombolisis(String norawat) {
+        try {
+            if(chkChecklistTrombolisis.isSelected()==true){
+                try {
+                    String[] kolomTrombolisis={
+                        "inklusi1","inklusi2","inklusi3","inklusi4","inklusi5",
+                        "eksklusi_anamnesis1","eksklusi_anamnesis2","eksklusi_anamnesis3","eksklusi_anamnesis4","eksklusi_anamnesis5","eksklusi_anamnesis6","eksklusi_anamnesis7","eksklusi_anamnesis8",
+                        "eksklusi_fisik1","eksklusi_fisik2","eksklusi_fisik3","eksklusi_fisik4","eksklusi_fisik5",
+                        "eksklusi_lab1","eksklusi_lab2","eksklusi_lab3","eksklusi_lab4"
+                    };
+                    String[] labelTrombolisis={
+                        "Usia 18 Tahun",
+                        "Diagnosis Klinis stroke dengan defisit neurologi yang jelas",
+                        "Onset dapat ditentukan dengan jelas, < 4,5 jam (AHA Guideline 2013 & ESO 2009) atau < 6 jam (zhang, dkk)",
+                        "Tidak ada bukti pendarahan intracranial dari CT Scan/MRI (lebih dianjurkan CT Scan)",
+                        "Pasien atau keluarga setuju dan telah menandatangani informed consent",
+                        "Pendarahan intracranial",
+                        "Diagnosis arteriovenous malformation (AVM) atau aneurisma",
+                        "Operasi bedah saraf, cedera kepala berat, riwayat stroke berat dalam 3 bulan",
+                        "Pendarahan saluran cerna atau pendarahan saluran kemih dalam 21 hari",
+                        "Operasi besar atau trauma berat dalam 14 hari",
+                        "Fungsi arteri pada tempat yang tidak dapat dikompresi atau fungsi lumbal dalam 7 hari sebelumnya",
+                        "Gelaja pendarahan subarachnoid",
+                        "Wanita hamil",
+                        "Klinis mengalami perbaikan singkat atau gejala minor (NIHSS < 5)",
+                        "TD sistolik > 185; atau Diastolik > 110",
+                        "Pendarahan akut atau trauma akut (Contoh : Fraktur)",
+                        "Kejang saat onset",
+                        "Koma atau penurunan kesadaran berat",
+                        "Pasien dengan riwayat minum obat antikoagulan memiliki INR > 1,7",
+                        "Pasien mendapatkan heparin dalam 48 jam atau NOAC yang memiliki peningkatan APTT",
+                        "Trombosit > 100.000",
+                        "GDS > 50 mg/dL atau >400 mg/dL"
+                    };
+                    int[] awalKelompok={0,5,13,18};
+                    int[] akhirKelompok={5,13,18,22};
+                    String[] judulKelompok={
+                        "I. KRITERIA INKLUSI",
+                        "II. KRITERIA EKSKLUSI - ANAMNESIS",
+                        "III. KRITERIA EKSKLUSI - PEMERIKSAAN FISIK",
+                        "IV. KRITERIA EKSKLUSI - LABORATORIUM"
+                    };
+                    StringBuilder sqlTrombolisis=new StringBuilder("select checklist_trombolisis.tanggal,checklist_trombolisis.nip,petugas.nama,checklist_trombolisis.kesimpulan");
+                    for(int i=0;i<kolomTrombolisis.length;i++){
+                        sqlTrombolisis.append(",checklist_trombolisis.").append(kolomTrombolisis[i]);
+                        sqlTrombolisis.append(",checklist_trombolisis.keterangan_").append(kolomTrombolisis[i]);
+                    }
+                    sqlTrombolisis.append(" from checklist_trombolisis inner join petugas on checklist_trombolisis.nip=petugas.nip where checklist_trombolisis.no_rawat='").append(norawat).append("'");
+                    rs2=koneksi.prepareStatement(sqlTrombolisis.toString()).executeQuery();
+                    if(rs2.next()){
+                        htmlContent.append(
+                          "<tr class='isi'>").append(
+                            "<td valign='top' width='2%'></td>").append(
+                            "<td valign='top' width='18%'>Checklist Trombolisis</td>").append(
+                            "<td valign='top' width='1%' align='center'>:</td>").append(
+                            "<td valign='top' width='79%'>").append(
+                              "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"
+                        );
+                        htmlContent.append(
+                             "<tr>").append(
+                                "<td valign='top'>").append(
+                                   "YANG MELAKUKAN PENILAIAN").append(
+                                   "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0px' class='tbl_form'>").append(
+                                      "<tr>").append(
+                                          "<td width='30%' border='0'>Tanggal : ").append(rs2.getString("tanggal")).append("</td>").append(
+                                          "<td width='70%' border='0'>Petugas : ").append(rs2.getString("nip")).append(" ").append(rs2.getString("nama")).append("</td>").append(
+                                      "</tr>").append(
+                                   "</table>").append(
+                                "</td>").append(
+                             "</tr>");
+                        for(int g=0;g<judulKelompok.length;g++){
+                            htmlContent.append(
+                                 "<tr>").append(
+                                    "<td valign='top'>").append(
+                                       judulKelompok[g]).append(
+                                       "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0px' class='tbl_form'>").append(
+                                          "<tr>").append(
+                                              "<td valign='top' width='4%' bgcolor='#FFFAF8' align='center'>No.</td>").append(
+                                              "<td valign='top' width='62%' bgcolor='#FFFAF8' align='center'>Kriteria</td>").append(
+                                              "<td valign='top' width='10%' bgcolor='#FFFAF8' align='center'>Hasil</td>").append(
+                                              "<td valign='top' width='24%' bgcolor='#FFFAF8' align='center'>Keterangan</td>").append(
+                                          "</tr>");
+                            for(int i=awalKelompok[g];i<akhirKelompok[g];i++){
+                                String hasilTrombolisis=rs2.getString(kolomTrombolisis[i]);
+                                String keteranganTrombolisis=rs2.getString("keterangan_"+kolomTrombolisis[i]);
+                                htmlContent.append(
+                                          "<tr>").append(
+                                              "<td width='4%' align='center'>").append(i-awalKelompok[g]+1).append(".</td>").append(
+                                              "<td width='62%'>").append(labelTrombolisis[i]).append("</td>").append(
+                                              "<td width='10%' align='center'>").append(hasilTrombolisis==null?"":hasilTrombolisis).append("</td>").append(
+                                              "<td width='24%'>").append(keteranganTrombolisis==null?"":keteranganTrombolisis).append("</td>").append(
+                                          "</tr>");
+                            }
+                            htmlContent.append(
+                                       "</table>").append(
+                                    "</td>").append(
+                                 "</tr>");
+                        }
+                        if(rs2.getString("kesimpulan")!=null){
+                            htmlContent.append(
+                                 "<tr>").append(
+                                    "<td valign='top'>").append(
+                                       "KESIMPULAN").append(
+                                       "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0px' class='tbl_form'>").append(
+                                          "<tr>").append(
+                                              "<td width='100%'>").append(rs2.getString("kesimpulan")).append("</td>").append(
+                                          "</tr>").append(
+                                       "</table>").append(
+                                    "</td>").append(
+                                 "</tr>");
+                        }
+                        htmlContent.append(
+                              "</table>").append(
+                            "</td>").append(
+                          "</tr>");
+                    }
+                } catch (Exception e) {
+                    System.out.println("Notifikasi : "+e);
+                } finally{
+                    if(rs2!=null){
+                        rs2.close();
+                    }
+                }
+            }
+        } catch (Exception e) {
+            System.out.println("Notif Checklist Trombolisis : "+e);
         }
     }
     
