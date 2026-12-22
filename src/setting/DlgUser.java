@@ -299,9 +299,7 @@ public class DlgUser extends javax.swing.JDialog {
                 "[R]Evaluasi Akhir Risiko Pra Konstruksi/PCRA","[R]Rekap Status Proyek PCRA/ICRA","[R]Jadwal Monitoring PCRA","[R]Jadwal Monitoring ICRA","[R]Pengingat Monitoring PCRA",
                 "[R]Pengingat Monitoring ICRA","[R]Analisis Temuan PCRA","[R]Analisis Temuan ICRA","[R]Rekap Kinerja Kontraktor PCRA/ICRA","[R]Rekap Kepatuhan Monitoring PCRA",
                 "[R]Rekap Kepatuhan Monitoring ICRA","[C]Rekap Kepatuhan Kebersihan Tangan","[C]Rekap Kepatuhan Petugas SKP","[C]Rekap Kepatuhan Bundle HAIs","[C]Rekap Kepatuhan Audit PPI",
-                "[J]Rekap Pasien Isolasi",
-                "[M]Skrining NIHSS",
-                "[M]Skrining Trombolisis"
+                "[J]Rekap Pasien Isolasi","[M] Penilaian NIHSS (Stroke)","[M] Check List Trombolisis"
         };
         
         tabMode=new DefaultTableModel(null,row){
@@ -634,7 +632,7 @@ public class DlgUser extends javax.swing.JDialog {
                 java.lang.Boolean.class, java.lang.Boolean.class, java.lang.Boolean.class, java.lang.Boolean.class, 
                 java.lang.Boolean.class, java.lang.Boolean.class, java.lang.Boolean.class, java.lang.Boolean.class, 
                 java.lang.Boolean.class, java.lang.Boolean.class, java.lang.Boolean.class, java.lang.Boolean.class, 
-                java.lang.Boolean.class
+                java.lang.Boolean.class, java.lang.Boolean.class, java.lang.Boolean.class
              };
              @Override
              public Class getColumnClass(int columnIndex) {
@@ -648,7 +646,7 @@ public class DlgUser extends javax.swing.JDialog {
         tbUser.setPreferredScrollableViewportSize(new Dimension(500,500));
         tbUser.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 
-        for (i = 0; i < 1262;i++) {
+        for (i = 0; i < 1264;i++) {
             TableColumn column = tbUser.getColumnModel().getColumn(i);
             switch (i) {
                 case 0 -> column.setPreferredWidth(130);
@@ -3502,8 +3500,8 @@ public class DlgUser extends javax.swing.JDialog {
                     "rekap_kepatuhan_bundle_hais='"+tbUser.getValueAt(i,1259).toString()+"',"+
                     "rekap_kepatuhan_audit_ppi='"+tbUser.getValueAt(i,1260).toString()+"',"+
                     "rekap_pasien_isolasi='"+tbUser.getValueAt(i,1261).toString()+"',"+
-                    "skrining_nihss='"+tbUser.getValueAt(i,1262).toString()+"',"+
-                    "skrining_trombolisis='"+tbUser.getValueAt(i,1263).toString()+"'")==true){
+                    "penilaian_nihss='"+tbUser.getValueAt(i,1262).toString()+"',"+
+                    "checklist_trombolisis='"+tbUser.getValueAt(i,1263).toString()+"'")==true){
                     emptTeks();
                 }
             }         
@@ -5050,8 +5048,8 @@ private void BtnPrintKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                                         "rekap_kepatuhan_bundle_hais='"+tbUser.getValueAt(barisdicopy,1259).toString()+"',"+
                                         "rekap_kepatuhan_audit_ppi='"+tbUser.getValueAt(barisdicopy,1260).toString()+"',"+
                                         "rekap_pasien_isolasi='"+tbUser.getValueAt(barisdicopy,1261).toString()+"',"+
-                                        "skrining_nihss='"+tbUser.getValueAt(barisdicopy,1262).toString()+"',"+
-                                        "skrining_trombolisis='"+tbUser.getValueAt(barisdicopy,1263).toString()+"'");
+                                        "penilaian_nihss='"+tbUser.getValueAt(barisdicopy,1262).toString()+"',"+
+                                        "checklist_trombolisis='"+tbUser.getValueAt(barisdicopy,1263).toString()+"'");
                                 }
                                 userdicopy="";
                                 copyhakakses="";
@@ -5400,7 +5398,8 @@ private void BtnPrintKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                             "user.pcra_icra_item_evaluasi_konstruksi,user.pcra_icra_evaluasi_konstruksi,user.pcra_icra_rekap_status_proyek,user.pcra_icra_jadwal_monitoring_konstruksi,"+
                             "user.pcra_icra_jadwal_monitoring_infeksi,user.pcra_icra_pengingat_monitoring_konstruksi,user.pcra_icra_pengingat_monitoring_infeksi,user.pcra_icra_analisis_temuan_konstruksi,"+
                             "user.pcra_icra_analisis_temuan_infeksi,user.pcra_icra_rekap_kinerja_kontraktor,user.pcra_icra_rekap_kepatuhan_konstruksi,user.pcra_icra_rekap_kepatuhan_infeksi,"+
-                            "user.rekap_kepatuhan_kebersihan_tangan,user.skp_rekap_kepatuhan_petugas,user.rekap_kepatuhan_bundle_hais,user.rekap_kepatuhan_audit_ppi,user.rekap_pasien_isolasi,user.skrining_nihss,user.skrining_trombolisis from user order by AES_DECRYPT(user.id_user,'nur')");
+                            "user.rekap_kepatuhan_kebersihan_tangan,user.skp_rekap_kepatuhan_petugas,user.rekap_kepatuhan_bundle_hais,user.rekap_kepatuhan_audit_ppi,user.rekap_pasien_isolasi,"+
+                            "user.penilaian_nihss,user.checklist_trombolisis from user order by AES_DECRYPT(user.id_user,'nur')");
                         try {
                             rs=ps.executeQuery();
                             i=0;
@@ -6677,8 +6676,8 @@ private void BtnPrintKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                                            rs.getBoolean("rekap_kepatuhan_bundle_hais"),
                                            rs.getBoolean("rekap_kepatuhan_audit_ppi"),
                                            rs.getBoolean("rekap_pasien_isolasi"),
-                                           rs.getBoolean("skrining_nihss"),
-                                           rs.getBoolean("skrining_trombolisis")
+                                           rs.getBoolean("penilaian_nihss"),
+                                           rs.getBoolean("checklist_trombolisis")
                                         });
                                     }   
                                 } catch (Exception e) {
@@ -7943,8 +7942,8 @@ private void BtnPrintKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                                        rs.getBoolean("rekap_kepatuhan_bundle_hais"),
                                        rs.getBoolean("rekap_kepatuhan_audit_ppi"),
                                        rs.getBoolean("rekap_pasien_isolasi"),
-                                       rs.getBoolean("skrining_nihss"),
-                                       rs.getBoolean("skrining_trombolisis")
+                                       rs.getBoolean("penilaian_nihss"),
+                                       rs.getBoolean("checklist_trombolisis")
                                     });
                                 }                                             
                              }

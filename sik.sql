@@ -6973,6 +6973,78 @@ INSERT INTO `checklist_pre_operasi` VALUES ('2026/06/29/000003','2026-06-29 10:5
 UNLOCK TABLES;
 
 --
+-- Table structure for table `checklist_trombolisis`
+--
+
+DROP TABLE IF EXISTS `checklist_trombolisis`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `checklist_trombolisis` (
+  `no_rawat` varchar(17) NOT NULL,
+  `tanggal` datetime NOT NULL,
+  `nip` varchar(20) NOT NULL,
+  `inklusi1` enum('Tidak','Ya') DEFAULT NULL,
+  `keterangan_inklusi1` varchar(50) DEFAULT NULL,
+  `inklusi2` enum('Tidak','Ya') DEFAULT NULL,
+  `keterangan_inklusi2` varchar(50) DEFAULT NULL,
+  `inklusi3` enum('Tidak','Ya') DEFAULT NULL,
+  `keterangan_inklusi3` varchar(50) DEFAULT NULL,
+  `inklusi4` enum('Tidak','Ya') DEFAULT NULL,
+  `keterangan_inklusi4` varchar(50) DEFAULT NULL,
+  `inklusi5` enum('Tidak','Ya') DEFAULT NULL,
+  `keterangan_inklusi5` varchar(50) DEFAULT NULL,
+  `eksklusi_anamnesis1` enum('Tidak','Ya') DEFAULT NULL,
+  `keterangan_eksklusi_anamnesis1` varchar(50) DEFAULT NULL,
+  `eksklusi_anamnesis2` enum('Tidak','Ya') DEFAULT NULL,
+  `keterangan_eksklusi_anamnesis2` varchar(50) DEFAULT NULL,
+  `eksklusi_anamnesis3` enum('Tidak','Ya') DEFAULT NULL,
+  `keterangan_eksklusi_anamnesis3` varchar(50) DEFAULT NULL,
+  `eksklusi_anamnesis4` enum('Tidak','Ya') DEFAULT NULL,
+  `keterangan_eksklusi_anamnesis4` varchar(50) DEFAULT NULL,
+  `eksklusi_anamnesis5` enum('Tidak','Ya') DEFAULT NULL,
+  `keterangan_eksklusi_anamnesis5` varchar(50) DEFAULT NULL,
+  `eksklusi_anamnesis6` enum('Tidak','Ya') DEFAULT NULL,
+  `keterangan_eksklusi_anamnesis6` varchar(50) DEFAULT NULL,
+  `eksklusi_anamnesis7` enum('Tidak','Ya') DEFAULT NULL,
+  `keterangan_eksklusi_anamnesis7` varchar(50) DEFAULT NULL,
+  `eksklusi_anamnesis8` enum('Tidak','Ya') DEFAULT NULL,
+  `keterangan_eksklusi_anamnesis8` varchar(50) DEFAULT NULL,
+  `eksklusi_fisik1` enum('Tidak','Ya') DEFAULT NULL,
+  `keterangan_eksklusi_fisik1` varchar(50) DEFAULT NULL,
+  `eksklusi_fisik2` enum('Tidak','Ya') DEFAULT NULL,
+  `keterangan_eksklusi_fisik2` varchar(50) DEFAULT NULL,
+  `eksklusi_fisik3` enum('Tidak','Ya') DEFAULT NULL,
+  `keterangan_eksklusi_fisik3` varchar(50) DEFAULT NULL,
+  `eksklusi_fisik4` enum('Tidak','Ya') DEFAULT NULL,
+  `keterangan_eksklusi_fisik4` varchar(50) DEFAULT NULL,
+  `eksklusi_fisik5` enum('Tidak','Ya') DEFAULT NULL,
+  `keterangan_eksklusi_fisik5` varchar(50) DEFAULT NULL,
+  `eksklusi_lab1` enum('Tidak','Ya') DEFAULT NULL,
+  `keterangan_eksklusi_lab1` varchar(50) DEFAULT NULL,
+  `eksklusi_lab2` enum('Tidak','Ya') DEFAULT NULL,
+  `keterangan_eksklusi_lab2` varchar(50) DEFAULT NULL,
+  `eksklusi_lab3` enum('Tidak','Ya') DEFAULT NULL,
+  `keterangan_eksklusi_lab3` varchar(50) DEFAULT NULL,
+  `eksklusi_lab4` enum('Tidak','Ya') DEFAULT NULL,
+  `keterangan_eksklusi_lab4` varchar(50) DEFAULT NULL,
+  `kesimpulan` varchar(150) DEFAULT NULL,
+  PRIMARY KEY (`no_rawat`),
+  KEY `nip` (`nip`),
+  CONSTRAINT `checklist_trombolisis_ibfk_1` FOREIGN KEY (`no_rawat`) REFERENCES `reg_periksa` (`no_rawat`) ON DELETE CASCADE ON UPDATE CASCADE,
+  CONSTRAINT `checklist_trombolisis_ibfk_2` FOREIGN KEY (`nip`) REFERENCES `petugas` (`nip`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `checklist_trombolisis`
+--
+
+LOCK TABLES `checklist_trombolisis` WRITE;
+/*!40000 ALTER TABLE `checklist_trombolisis` DISABLE KEYS */;
+/*!40000 ALTER TABLE `checklist_trombolisis` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
 -- Table structure for table `closing_kasir`
 --
 
@@ -29224,6 +29296,50 @@ LOCK TABLES `penilaian_medis_ranap_psikiatrik` WRITE;
 UNLOCK TABLES;
 
 --
+-- Table structure for table `penilaian_nihss`
+--
+
+DROP TABLE IF EXISTS `penilaian_nihss`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `penilaian_nihss` (
+  `no_rawat` varchar(17) NOT NULL,
+  `tanggal` datetime NOT NULL,
+  `nip` varchar(20) NOT NULL,
+  `nilai_kesadaran` varchar(3) DEFAULT NULL,
+  `nilai_menjawab` varchar(3) DEFAULT NULL,
+  `nilai_perintah` varchar(3) DEFAULT NULL,
+  `nilai_gaze` varchar(3) DEFAULT NULL,
+  `nilai_visual` varchar(3) DEFAULT NULL,
+  `nilai_paresis_wajah` varchar(3) DEFAULT NULL,
+  `nilai_motorik_lengan_kanan` varchar(3) DEFAULT NULL,
+  `nilai_motorik_lengan_kiri` varchar(3) DEFAULT NULL,
+  `nilai_motorik_tungkai_kanan` varchar(3) DEFAULT NULL,
+  `nilai_motorik_tungkai_kiri` varchar(3) DEFAULT NULL,
+  `nilai_ataksia` varchar(3) DEFAULT NULL,
+  `nilai_sensorik` varchar(3) DEFAULT NULL,
+  `nilai_bahasa` varchar(3) DEFAULT NULL,
+  `nilai_disartria` varchar(3) DEFAULT NULL,
+  `nilai_neglect` varchar(3) DEFAULT NULL,
+  `total_skor` tinyint(4) DEFAULT NULL,
+  `kesimpulan` varchar(100) DEFAULT NULL,
+  PRIMARY KEY (`no_rawat`,`tanggal`),
+  KEY `nip` (`nip`),
+  CONSTRAINT `penilaian_nihss_ibfk_1` FOREIGN KEY (`no_rawat`) REFERENCES `reg_periksa` (`no_rawat`) ON DELETE CASCADE ON UPDATE CASCADE,
+  CONSTRAINT `penilaian_nihss_ibfk_2` FOREIGN KEY (`nip`) REFERENCES `petugas` (`nip`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `penilaian_nihss`
+--
+
+LOCK TABLES `penilaian_nihss` WRITE;
+/*!40000 ALTER TABLE `penilaian_nihss` DISABLE KEYS */;
+/*!40000 ALTER TABLE `penilaian_nihss` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
 -- Table structure for table `penilaian_pasien_imunitas_rendah`
 --
 
@@ -48502,6 +48618,8 @@ CREATE TABLE `user` (
   `rekap_kepatuhan_bundle_hais` enum('true','false') DEFAULT NULL,
   `rekap_kepatuhan_audit_ppi` enum('true','false') DEFAULT NULL,
   `rekap_pasien_isolasi` enum('true','false') DEFAULT NULL,
+  `penilaian_nihss` enum('true','false') DEFAULT NULL,
+  `checklist_trombolisis` enum('true','false') DEFAULT NULL,
   PRIMARY KEY (`id_user`)
 ) ENGINE=MyISAM DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
