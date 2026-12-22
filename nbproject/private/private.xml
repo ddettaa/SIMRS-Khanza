@@ -20,10 +20,34 @@
     </editor-bookmarks>
     <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
         <group>
-            <file>file:/Users/windiartonugroho/Documents/Pekerjaan/SIMRSKhanza/setting/database.xml</file>
-            <file>file:/Users/windiartonugroho/Documents/Pekerjaan/SIMRSKhanza/src/simrskhanza/frmUtama.java</file>
-            <file>file:/Users/windiartonugroho/Documents/Pekerjaan/SIMRSKhanza/src/rekammedis/RMRiwayatPerawatan.java</file>
-            <file>file:/Users/windiartonugroho/Documents/Pekerjaan/SIMRSKhanza/src/laporan/DlgRekapPasienIsolasi.java</file>
+            <file>file:/D:/MagangHub/Kerjaan/SIMRS-Khanza/src/grafikanalisa/GrafikInventarisPerJenis.java</file>
+            <file>file:/D:/MagangHub/Kerjaan/SIMRS-Khanza/src/grafikanalisa/GrafikHemodialisaPerTahun.java</file>
+            <file>file:/D:/MagangHub/Kerjaan/SIMRS-Khanza/src/simrskhanza/DlgAbout.java</file>
+            <file>file:/D:/MagangHub/Kerjaan/SIMRS-Khanza/src/simrskhanza/DlgCariBahasa.java</file>
+            <file>file:/D:/MagangHub/Kerjaan/SIMRS-Khanza/src/simrskhanza/DlgRawatInap.java</file>
+            <file>file:/D:/MagangHub/Kerjaan/SIMRS-Khanza/src/toko/TokoCariReturJual.java</file>
+            <file>file:/D:/MagangHub/Kerjaan/SIMRS-Khanza/src/toko/TokoCariReturPiutang.java</file>
+            <file>file:/D:/MagangHub/Kerjaan/SIMRS-Khanza/src/simrskhanza/DlgBangsal.java</file>
+            <file>file:/D:/MagangHub/Kerjaan/SIMRS-Khanza/src/restore/DlgRestoreCaraBayar.java</file>
+            <file>file:/D:/MagangHub/Kerjaan/SIMRS-Khanza/src/restore/DlgRestoreBangsal.java</file>
+            <file>file:/D:/MagangHub/Kerjaan/SIMRS-Khanza/src/simrskhanza/DlgReg.java</file>
+            <file>file:/D:/MagangHub/Kerjaan/SIMRS-Khanza/src/widget/Toolbar.java</file>
+            <file>file:/D:/MagangHub/Kerjaan/SIMRS-Khanza/src/widget/editorpane.java</file>
+            <file>file:/D:/MagangHub/Kerjaan/SIMRS-Khanza/src/widget/panelisi.java</file>
+            <file>file:/D:/MagangHub/Kerjaan/SIMRS-Khanza/src/widget/panelisi2.java</file>
+            <file>file:/D:/MagangHub/Kerjaan/SIMRS-Khanza/src/simrskhanza/frmUtama.java</file>
+            <file>file:/D:/MagangHub/Kerjaan/SIMRS-Khanza/src/permintaan/DlgBookingOperasi.java</file>
+            <file>file:/D:/MagangHub/Kerjaan/SIMRS-Khanza/src/setting/DlgUpdateUser.java</file>
+            <file>file:/D:/MagangHub/Kerjaan/SIMRS-Khanza/src/setting/DlgUser.java</file>
+            <file>file:/D:/MagangHub/Kerjaan/SIMRS-Khanza/src/simrskhanza/DlgIGD.java</file>
+            <file>file:/D:/MagangHub/Kerjaan/SIMRS-Khanza/src/simrskhanza/DlgKamarInap.java</file>
+            <file>file:/D:/MagangHub/Kerjaan/SIMRS-Khanza/src/simrskhanza/DlgKasirRalan.java</file>
+            <file>file:/D:/MagangHub/Kerjaan/SIMRS-Khanza/src/simrskhanza/DlgRawatJalan.java</file>
+            <file>file:/D:/MagangHub/Kerjaan/SIMRS-Khanza/src/rekammedis/RMRiwayatPerawatan.java</file>
+            <file>file:/D:/MagangHub/Kerjaan/SIMRS-Khanza/src/keuangan/DlgJnsPerawatanRalan.java</file>
+            <file>file:/D:/MagangHub/Kerjaan/SIMRS-Khanza/src/keuangan/DlgJnsPerawatanRanap.java</file>
+            <file>file:/D:/MagangHub/Kerjaan/SIMRS-Khanza/src/keuangan/DlgJnsPerawatanUTD.java</file>
+            <file>file:/D:/MagangHub/Kerjaan/SIMRS-Khanza/src/keuangan/DlgJnsPerawatanRadiologi.java</file>
         </group>
     </open-files>
 </project-private>

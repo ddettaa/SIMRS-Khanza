@@ -99,10 +99,11 @@ public final class DlgJnsPerawatanRanap extends javax.swing.JDialog {
         setSize(628,674);
 
         Object[] row={"P","Kode Tindakan","Nama Tnd/Prw/Tagihan","Kategori",
-                      "Jasa Sarana","BHP/Paket Obat","J.Medis Dr",
-                      "J.Medis Pr","KSO","Menejemen","Ttl Biaya Dr",
+                      "Material","BHP/Paket Obat","Tarif Tindakan Dokter",
+                      "Tarif Tindakan Perawat","KSO","Menejemen","Ttl Biaya Dr",
                       "Ttl Biaya Pr","Ttl Biaya Dr & Pr","Jenis Bayar",
-                      "Kamar","Kelas"};
+                      "Kamar","Kelas","Kode Penjamin/Penanggung Jawab",
+                      "Kode Bangsal","Status"};
         tabMode=new DefaultTableModel(null,row){
              @Override public boolean isCellEditable(int rowIndex, int colIndex){
                 boolean a = false;
@@ -115,7 +116,8 @@ public final class DlgJnsPerawatanRanap extends javax.swing.JDialog {
                 java.lang.Boolean.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class,
                 java.lang.Double.class, java.lang.Double.class, java.lang.Double.class, java.lang.Double.class,
                 java.lang.Double.class, java.lang.Double.class,java.lang.Double.class,java.lang.Double.class, 
-                java.lang.Double.class, java.lang.Object.class,java.lang.Object.class,java.lang.Object.class
+                java.lang.Double.class, java.lang.Object.class,java.lang.Object.class,java.lang.Object.class,
+                java.lang.Object.class, java.lang.Object.class, java.lang.Object.class
              };
              @Override
              public Class getColumnClass(int columnIndex) {
@@ -128,7 +130,7 @@ public final class DlgJnsPerawatanRanap extends javax.swing.JDialog {
         tbJnsPerawatan.setPreferredScrollableViewportSize(new Dimension(500,500));
         tbJnsPerawatan.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 
-        for (i = 0; i < 16; i++) {
+        for (i = 0; i < 19; i++) {
             TableColumn column = tbJnsPerawatan.getColumnModel().getColumn(i);
             if(i==0){
                 column.setPreferredWidth(20);
@@ -136,7 +138,15 @@ public final class DlgJnsPerawatanRanap extends javax.swing.JDialog {
                 column.setPreferredWidth(80);
             }else if(i==2){
                 column.setPreferredWidth(200);
+            }else if(i==4||i==6||i==7){
+                column.setPreferredWidth(155);
             }else if(i==15){
+                column.setPreferredWidth(70);
+            }else if(i==16){
+                column.setPreferredWidth(210);
+            }else if(i==17){
+                column.setPreferredWidth(90);
+            }else if(i==18){
                 column.setPreferredWidth(70);
             }else{
                 column.setPreferredWidth(85);
@@ -1111,7 +1121,7 @@ public final class DlgJnsPerawatanRanap extends javax.swing.JDialog {
                     case "Laporan 1 (HTML)":
                         htmlContent = new StringBuilder();
                         htmlContent.append("<tr class='isi2'>").
-                                append("<td valign='top' colspan='15' align='center'>").
+                                append("<td valign='top' colspan='18' align='center'>").
                                     append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
                                     append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
                                     append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
@@ -1122,10 +1132,10 @@ public final class DlgJnsPerawatanRanap extends javax.swing.JDialog {
                                 append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Tindakan</b></td>").
                                 append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Tnd/Prw/Tagihan</b></td>").
                                 append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kategori</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jasa Sarana</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Material</b></td>").
                                 append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>BHP/Paket Obat</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>J.Medis Dr</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>J.Medis Pr</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tarif Tindakan Dokter</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tarif Tindakan Perawat</b></td>").
                                 append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>KSO</b></td>").
                                 append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Menejemen</b></td>").
                                 append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Ttl Biaya Dr</b></td>").
@@ -1134,6 +1144,9 @@ public final class DlgJnsPerawatanRanap extends javax.swing.JDialog {
                                 append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jenis Bayar</b></td>").
                                 append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kamar</b></td>").
                                 append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kelas</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Penjamin/Penanggung Jawab</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Bangsal</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Status</b></td>").
                             append("</tr>");
                         for(i=0;i<tabMode.getRowCount();i++){
                             htmlContent.append("<tr class='isi'>").
@@ -1152,6 +1165,9 @@ public final class DlgJnsPerawatanRanap extends javax.swing.JDialog {
                                     append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,13).toString()).append("</td>").
                                     append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,14).toString()).append("</td>").
                                     append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,15).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,16).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,17).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,18).toString()).append("</td>").
                                 append("</tr>");
                         }
                         LoadHTML.setText(
@@ -1175,7 +1191,7 @@ public final class DlgJnsPerawatanRanap extends javax.swing.JDialog {
                     case "Laporan 2 (WPS)":
                         htmlContent = new StringBuilder();
                         htmlContent.append("<tr class='isi2'>").
-                                append("<td valign='top' colspan='15' align='center'>").
+                                append("<td valign='top' colspan='18' align='center'>").
                                     append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
                                     append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
                                     append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
@@ -1186,10 +1202,10 @@ public final class DlgJnsPerawatanRanap extends javax.swing.JDialog {
                                 append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Tindakan</b></td>").
                                 append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Tnd/Prw/Tagihan</b></td>").
                                 append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kategori</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jasa Sarana</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Material</b></td>").
                                 append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>BHP/Paket Obat</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>J.Medis Dr</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>J.Medis Pr</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tarif Tindakan Dokter</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tarif Tindakan Perawat</b></td>").
                                 append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>KSO</b></td>").
                                 append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Menejemen</b></td>").
                                 append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Ttl Biaya Dr</b></td>").
@@ -1198,6 +1214,9 @@ public final class DlgJnsPerawatanRanap extends javax.swing.JDialog {
                                 append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jenis Bayar</b></td>").
                                 append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kamar</b></td>").
                                 append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kelas</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Penjamin/Penanggung Jawab</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Bangsal</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Status</b></td>").
                             append("</tr>");
                         for(i=0;i<tabMode.getRowCount();i++){
                             htmlContent.append("<tr class='isi'>").
@@ -1216,6 +1235,9 @@ public final class DlgJnsPerawatanRanap extends javax.swing.JDialog {
                                     append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,13).toString()).append("</td>").
                                     append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,14).toString()).append("</td>").
                                     append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,15).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,16).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,17).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,18).toString()).append("</td>").
                                 append("</tr>");
                         }
                         LoadHTML.setText(
@@ -1239,7 +1261,7 @@ public final class DlgJnsPerawatanRanap extends javax.swing.JDialog {
                     case "Laporan 3 (Excel)":
                         htmlContent = new StringBuilder();
                         htmlContent.append("<tr class='isi2'>").
-                                append("<td valign='top' colspan='15' align='center'>").
+                                append("<td valign='top' colspan='18' align='center'>").
                                     append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
                                     append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
                                     append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
@@ -1250,10 +1272,10 @@ public final class DlgJnsPerawatanRanap extends javax.swing.JDialog {
                                 append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Tindakan</b></td>").
                                 append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Tnd/Prw/Tagihan</b></td>").
                                 append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kategori</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jasa Sarana</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Material</b></td>").
                                 append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>BHP/Paket Obat</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>J.Medis Dr</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>J.Medis Pr</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tarif Tindakan Dokter</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tarif Tindakan Perawat</b></td>").
                                 append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>KSO</b></td>").
                                 append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Menejemen</b></td>").
                                 append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Ttl Biaya Dr</b></td>").
@@ -1262,6 +1284,9 @@ public final class DlgJnsPerawatanRanap extends javax.swing.JDialog {
                                 append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jenis Bayar</b></td>").
                                 append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kamar</b></td>").
                                 append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kelas</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Penjamin/Penanggung Jawab</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Bangsal</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Status</b></td>").
                             append("</tr>");
                         for(i=0;i<tabMode.getRowCount();i++){
                             htmlContent.append("<tr class='isi'>").
@@ -1280,6 +1305,9 @@ public final class DlgJnsPerawatanRanap extends javax.swing.JDialog {
                                     append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,13).toString()).append("</td>").
                                     append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,14).toString()).append("</td>").
                                     append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,15).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,16).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,17).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,18).toString()).append("</td>").
                                 append("</tr>");
                         }
                         LoadHTML.setText(
@@ -1303,10 +1331,10 @@ public final class DlgJnsPerawatanRanap extends javax.swing.JDialog {
                     case "Laporan 4 (CSV)":
                         htmlContent = new StringBuilder();
                         htmlContent.append(
-                            "\"Kode Tindakan\";\"Nama Tnd/Prw/Tagihan\";\"Kategori\";\"Jasa Sarana\";\"BHP/Paket Obat\";\"J.Medis Dr\";\"J.Medis Pr\";\"KSO\";\"Menejemen\";\"Ttl Biaya Dr\";\"Ttl Biaya Pr\";\"Ttl Biaya Dr & Pr\";\"Jenis Bayar\";\"Kamar\";\"Kelas\"\n"
+                            "\"Kode Tindakan\";\"Nama Tnd/Prw/Tagihan\";\"Kategori\";\"Material\";\"BHP/Paket Obat\";\"Tarif Tindakan Dokter\";\"Tarif Tindakan Perawat\";\"KSO\";\"Menejemen\";\"Ttl Biaya Dr\";\"Ttl Biaya Pr\";\"Ttl Biaya Dr & Pr\";\"Jenis Bayar\";\"Kamar\";\"Kelas\";\"Kode Penjamin/Penanggung Jawab\";\"Kode Bangsal\";\"Status\"\n"
                         );
                         for(i=0;i<tabMode.getRowCount();i++){
-                            htmlContent.append("\"").append(tbJnsPerawatan.getValueAt(i,1).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,2).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,3).toString()).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,4).toString()))).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,5).toString()))).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,6).toString()))).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,7).toString()))).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,8).toString()))).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,9).toString()))).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,10).toString()))).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,11).toString()))).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,12).toString()))).append("\";\"").append(tbJnsPerawatan.getValueAt(i,13).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,14).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,15).toString()).append("\"\n");
+                            htmlContent.append("\"").append(tbJnsPerawatan.getValueAt(i,1).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,2).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,3).toString()).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,4).toString()))).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,5).toString()))).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,6).toString()))).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,7).toString()))).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,8).toString()))).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,9).toString()))).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,10).toString()))).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,11).toString()))).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,12).toString()))).append("\";\"").append(tbJnsPerawatan.getValueAt(i,13).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,14).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,15).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,16).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,17).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,18).toString()).append("\"\n");
                         }
                         f = new File("DataJenisPerawatan.csv");
                         bw = new BufferedWriter(new FileWriter(f));
@@ -1685,7 +1713,8 @@ private void btnBayarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
             ps=koneksi.prepareStatement(
                         "select jns_perawatan_inap.kd_jenis_prw,jns_perawatan_inap.nm_perawatan,kategori_perawatan.nm_kategori,"+
                        "jns_perawatan_inap.material,jns_perawatan_inap.bhp,jns_perawatan_inap.tarif_tindakandr,jns_perawatan_inap.tarif_tindakanpr,jns_perawatan_inap.kso,jns_perawatan_inap.menejemen,"+
-                       "jns_perawatan_inap.total_byrdr,jns_perawatan_inap.total_byrpr,jns_perawatan_inap.total_byrdrpr,penjab.png_jawab,bangsal.nm_bangsal,jns_perawatan_inap.kelas "+
+                       "jns_perawatan_inap.total_byrdr,jns_perawatan_inap.total_byrpr,jns_perawatan_inap.total_byrdrpr,penjab.png_jawab,bangsal.nm_bangsal,jns_perawatan_inap.kelas,"+
+                       "jns_perawatan_inap.kd_pj,jns_perawatan_inap.kd_bangsal,jns_perawatan_inap.status "+
                        "from jns_perawatan_inap inner join kategori_perawatan inner join penjab inner join bangsal  "+
                        "on jns_perawatan_inap.kd_kategori=kategori_perawatan.kd_kategori "+
                        "and bangsal.kd_bangsal=jns_perawatan_inap.kd_bangsal "+
@@ -1710,7 +1739,8 @@ private void btnBayarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                         false,rs.getString(1),rs.getString(2),rs.getString(3),rs.getDouble(4),
                         rs.getDouble(5),rs.getDouble(6),rs.getDouble(7),rs.getDouble(8),
                         rs.getDouble(9),rs.getDouble(10),rs.getDouble(11),rs.getDouble(12),
-                        rs.getString(13),rs.getString(14),rs.getString(15)
+                        rs.getString(13),rs.getString(14),rs.getString(15),rs.getString(16),
+                        rs.getString(17),rs.getString(18).equals("1")?"Aktif":"Tidak Aktif"
                     });
                 }
             } catch (SQLException e) {

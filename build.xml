@@ -94,6 +94,10 @@
         <mkdir dir="${dist.dir}/setting" />       
         <mkdir dir="${dist.dir}/suara" />         
         <mkdir dir="${dist.dir}/gambar" />       
+        <mkdir dir="${dist.dir}/native" />
+        <copy todir="${dist.dir}/native">
+            <fileset dir="lib_local/javafx-native" includes="*.dll" />
+        </copy>
         <copy todir="${dist.dir}/report">
             <fileset dir="report/" includes="**/*.jrxml, **/*.jasper" />
         </copy>               
@@ -103,7 +107,7 @@
         <copy todir="${dist.dir}/suara">
             <fileset dir="suara/" includes="**/*.mp3" />
         </copy> 
-        <copy todir="${build.dir}/gambar">
+        <copy todir="${dist.dir}/gambar">
             <fileset dir="gambar/" includes="**/*.png, **/*.jpg" />
         </copy>
     </target>
