@@ -1,1 +1,11 @@
 /build/
+
+# lokal SIMRS Khanza (jangan ke-commit)
+lib/
+tools
+.codegraph/
+build.args
+run.args
+*.bat
+khanza_srcs.txt
+nbproject/private/
