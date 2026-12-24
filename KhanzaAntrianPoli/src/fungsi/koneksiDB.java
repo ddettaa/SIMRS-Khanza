@@ -21,7 +21,7 @@ public final class koneksiDB {
     private static Connection connection=null;
     private static final Properties prop = new Properties();  
     private static final MysqlDataSource dataSource=new MysqlDataSource();
-    private static String caricepat="",var="";
+    private static String caricepat="",vartmp="";
     public static Connection condb(){      
         if(connection == null){
             try{
@@ -73,31 +73,31 @@ public final class koneksiDB {
     public static String HOST(){
         try{
             prop.loadFromXML(new FileInputStream("setting/database.xml"));
-            var=EnkripsiAES.decrypt(prop.getProperty("HOSTHYBRIDWEB"));
+            vartmp=EnkripsiAES.decrypt(prop.getProperty("HOSTHYBRIDWEB"));
         }catch(Exception e){
-            var="localhost"; 
+            vartmp="localhost"; 
         }
-        return var;
+        return vartmp;
     }
     
     public static String PORT(){
         try{
             prop.loadFromXML(new FileInputStream("setting/database.xml"));
-            var=EnkripsiAES.decrypt(prop.getProperty("PORT"));
+            vartmp=EnkripsiAES.decrypt(prop.getProperty("PORT"));
         }catch(Exception e){
-            var="3306"; 
+            vartmp="3306"; 
         }
-        return var;
+        return vartmp;
     }
     
     public static String DATABASE(){
         try{
             prop.loadFromXML(new FileInputStream("setting/database.xml"));
-            var=EnkripsiAES.decrypt(prop.getProperty("DATABASE"));
+            vartmp=EnkripsiAES.decrypt(prop.getProperty("DATABASE"));
         }catch(Exception e){
-            var="sik"; 
+            vartmp="sik"; 
         }
-        return var;
+        return vartmp;
     }
     
     

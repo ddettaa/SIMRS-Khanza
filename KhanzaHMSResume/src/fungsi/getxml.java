@@ -15,7 +15,7 @@ import java.util.Properties;
  */
 public class getxml {
     private static final Properties prop = new Properties();
-    private static String var="";
+    private static String vartmp="";
     
     public getxml(){
         try {
@@ -27,37 +27,37 @@ public class getxml {
     
     public static String cariCepat(){
         try{
-            var=prop.getProperty("CARICEPAT");
+            vartmp=prop.getProperty("CARICEPAT");
         }catch(Exception e){
-            var="tidak aktif"; 
+            vartmp="tidak aktif"; 
         }
-        return var;
+        return vartmp;
     }
     
     public static String HOST(){
         try{
-            var=EnkripsiAES.decrypt(prop.getProperty("HOSTHYBRIDWEB"));
+            vartmp=EnkripsiAES.decrypt(prop.getProperty("HOSTHYBRIDWEB"));
         }catch(Exception e){
-            var="localhost"; 
+            vartmp="localhost"; 
         }
-        return var;
+        return vartmp;
     }
     
     public static String PORT(){
         try{
-            var=EnkripsiAES.decrypt(prop.getProperty("PORT"));
+            vartmp=EnkripsiAES.decrypt(prop.getProperty("PORT"));
         }catch(Exception e){
-            var="3306"; 
+            vartmp="3306"; 
         }
-        return var;
+        return vartmp;
     }
     
     public static String DATABASE(){
         try{
-            var=EnkripsiAES.decrypt(prop.getProperty("DATABASE"));
+            vartmp=EnkripsiAES.decrypt(prop.getProperty("DATABASE"));
         }catch(Exception e){
-            var="sik"; 
+            vartmp="sik"; 
         }
-        return var;
+        return vartmp;
     }
 }

@@ -6,6 +6,7 @@
 package widget;
 
 import java.awt.Color;
+import javax.swing.JMenuBar;
 import java.awt.GradientPaint;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
